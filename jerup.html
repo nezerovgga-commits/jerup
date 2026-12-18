@@ -111,6 +111,7 @@ main{padding:14px;position:relative;z-index:1;}
 </header>
 
 <main>
+  <div id="debug" style="font-size:10px;color:#999;word-break:break-all;padding:4px"></div>
   <section id="menu">
     <div class="grid">
       <div class="game-card" onclick="openMines()">
@@ -185,6 +186,9 @@ let balance=0;
 const balEl=document.getElementById('bal'),chipBalEl=document.getElementById('chipBal'),profileBalEl=document.getElementById('profileBal');
 function updateBalance(){balEl.textContent=balance;chipBalEl.textContent=balance;if(profileBalEl)profileBalEl.textContent=balance+' ★';}
 
+const debugEl=document.getElementById('debug');
+debugEl.textContent='initData: '+(tg?.initData?'ЕСТЬ ('+tg.initData.length+' симв.)':'ПУСТО');
+
 function waitForInitData(cb){
   if(tg?.initData){cb();return;}
   let tries=0;
@@ -211,7 +215,9 @@ async function loadProfile(){
       document.getElementById('profileAvatar').textContent=n;
       document.getElementById('headerAvatar').textContent=n;
     }
-  }catch(e){console.error(e);}
+  }catch(e){
+    debugEl.textContent+=' | /me err: '+e.message;
+  }
 }
 
 let heartbeatStarted=false;
@@ -357,7 +363,7 @@ function renderMines(){
       <div class="mine-row" id="mnChips"></div>
       <div class="mine-row" id="mnAutoRow" hidden>
         <label for="mnRounds">Раундов</label>
-        <select id="mnRounds"><option value="1">1</option><option value="5">5</option><option value="10" selected>10</option><option value="25">25</option><option value="9999">Без лимита</option></select>
+        <select id="mnRounds"><option value="1">1</optioon value="9999">Без лимита</option></select>
       </div>
       <button class="big-btn" id="mnGo"></button>
       <div class="result" id="mnRes"></div>
