@@ -103,9 +103,9 @@ main{padding:14px;position:relative;z-index:1;}
 
 <header>
   <div class="logo">JerUp</div>
-  <div class="bal"><span class="dot"></span><span id="bal">1000</span></div>
+  <div class="bal"><span class="dot"></span><span id="bal">0</span></div>
   <div class="spacer"></div>
-  <div class="chip"><span class="star">★</span> <span id="chipBal">1000</span></div>
+  <div class="chip"><span class="star">★</span> <span id="chipBal">0</span></div>
   <button class="btn-top" onclick="openDeposit()">Пополнить</button>
   <div class="avatar" id="headerAvatar" onclick="openProfile()">?</div>
 </header>
@@ -136,7 +136,7 @@ main{padding:14px;position:relative;z-index:1;}
           <div class="profile-id" id="profileUsername">@—</div>
         </div>
       </div>
-      <div style="font-size:14px;color:var(--muted)">Баланс: <b style="color:var(--gold)" id="profileBal">1000 ★</b></div>
+      <div style="font-size:14px;color:var(--muted)">Баланс: <b style="color:var(--gold)" id="profileBal">0 ★</b></div>
       <button class="big-btn" onclick="openWithdraw()">Вывести звёзды</button>
     </div>
   </section>
@@ -181,9 +181,19 @@ const tg=window.Telegram&&Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();}catch(e){}}
 const API='https://jerup-server.onrender.com';
 
-let balance=1000;
+let balance=0;
 const balEl=document.getElementById('bal'),chipBalEl=document.getElementById('chipBal'),profileBalEl=document.getElementById('profileBal');
 function updateBalance(){balEl.textContent=balance;chipBalEl.textContent=balance;if(profileBalEl)profileBalEl.textContent=balance+' ★';}
+
+function waitForInitData(cb){
+  if(tg?.initData){cb();return;}
+  let tries=0;
+  const iv=setInterval(()=>{
+    tries++;
+    if(tg?.initData){clearInterval(iv);cb();}
+    else if(tries>20){clearInterval(iv);cb();}
+  },250);
+}
 
 async function loadProfile(){
   if(!tg?.initData)return;
@@ -203,7 +213,15 @@ async function loadProfile(){
     }
   }catch(e){console.error(e);}
 }
-loadProfile();
+
+let heartbeatStarted=false;
+function startHeartbeat(){
+  if(heartbeatStarted||!tg?.initData)return;
+  heartbeatStarted=true;
+  const send=()=>fetch(API+'/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})}).catch(()=>{});
+  send();
+  setInterval(send,30000);
+}
 
 async function loadOnline(){
   try{
@@ -212,13 +230,13 @@ async function loadOnline(){
     document.getElementById('onlineCount').textContent=j.count??0;
   }catch(e){}
 }
-loadOnline();
-setInterval(loadOnline,30000);
-if(tg?.initData){
-  setInterval(()=>{
-    fetch(API+'/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})}).catch(()=>{});
-  },30000);
-}
+
+waitForInitData(()=>{
+  loadProfile();
+  startHeartbeat();
+  loadOnline();
+  setInterval(loadOnline,15000);
+});
 
 function showTab(id,btn){
   ['menu','gameScreen','profileScreen','depositScreen','withdrawScreen'].forEach(s=>document.getElementById(s).classList.add('hidden'));
