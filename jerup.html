@@ -35,8 +35,9 @@ input:focus,select:focus{outline:none;border-color:#638aff!important;box-shadow:
 @keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:9px;min-height:70px;padding:13px 15px;background:rgba(10,17,34,.87);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border-bottom:1px solid #779aff20;box-shadow:0 8px 35px #0003}
 .logo{font-size:27px;font-weight:1000;letter-spacing:-1.6px;background:linear-gradient(110deg,#fff 10%,#91c6ff 50%,#ac88ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #648dff45);white-space:nowrap}
-.bal{display:flex;align-items:center;gap:5px;color:#97add2;font-size:12px;font-weight:750;min-width:0}
+.bal{display:flex;align-items:center;gap:5px;color:#97add2;font-size:12px;font-weight:750;min-width:0;white-space:nowrap}
 .bal .dot,.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);animation:pulse 2.4s infinite;flex-shrink:0}
+.online-word{font-size:9px;color:#8097bd;font-weight:700}
 .spacer{flex:1}
 .chip{display:flex;justify-content:center;align-items:center;gap:6px;padding:9px 12px;border-radius:14px;color:#ffe29e;font-size:14px;font-weight:850;white-space:nowrap;background:linear-gradient(130deg,#ffbc4224,#ffa7350c);border:1px solid #ffca6738;box-shadow:inset 0 1px 0 #ffffff09}
 .star{color:var(--gold);filter:drop-shadow(0 0 5px #ffc32d55)}
@@ -149,13 +150,11 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
   main{padding:14px 12px}.mine-board{padding:9px;gap:7px}.mine-cell2{border-radius:13px}#gameScreen .panel{padding:13px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
 /* Карточки игр */
 .upgrade-home-card{background:radial-gradient(circle at 82% 32%,#a86bff70,transparent 38%),radial-gradient(circle at 18% 100%,#3157c84d,transparent 48%),linear-gradient(125deg,#172345,#31275e 58%,#482a78)}
 .upgrade-home-card .game-description{max-width:58%}
 .upgrade-home-art{position:absolute;z-index:2;right:10px;top:47%;width:40%;transform:translateY(-50%);font-size:clamp(46px,17vw,94px);text-align:center;filter:drop-shadow(0 15px 18px #070d2966);pointer-events:none}
 .upgrade-home-art span+span{margin-left:-20px;font-size:.62em}
-
 /* Общие изображения подарков */
 .gift-art{--gift-size:64px;position:relative;width:var(--gift-size);height:var(--gift-size);flex:0 0 var(--gift-size);overflow:hidden;display:grid;place-items:center;border:1px solid #ffffff29;border-radius:16px;background:radial-gradient(ellipse at 50% 35%,#394b75,#222e4a);isolation:isolate}
 .gift-art img{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:3px;object-fit:contain;border-radius:inherit;opacity:0;transition:opacity .2s}
@@ -165,7 +164,6 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
 .gift-art.flat{overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
 .gift-art.flat img{padding:0}
 .gift-art.flat .gift-fallback{font-size:calc(var(--gift-size)*.68)}
-
 /* Инвентарь в профиле */
 .profile-inventory-panel{padding:19px!important;text-align:left!important;overflow:visible!important}
 .profile-inventory-panel::before{display:none}
@@ -187,9 +185,13 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
 .inventory-actions{display:flex;flex-direction:column;gap:5px}
 .inventory-actions .inventory-use{color:#dfe7ff;background:#577cff28;border:1px solid #7797ff40}
 .inventory-actions .inventory-sell{color:#ffdb80;background:#ffcf5412;border:1px solid #ffcf5428}
+.inventory-actions button:disabled{opacity:.42;filter:saturate(.45)}
 .inventory-empty{padding:22px 12px;text-align:center;color:#9aadd1;font-size:11px;line-height:1.7;border:1px dashed #829eea35;border-radius:14px;background:#0a142655}
-.profile-inventory-toggle{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:11px 14px;border:1px solid #8eaaff45;border-radius:15px;background:linear-gradient(120deg,#334c85,#493c85);color:#fff;font-size:14px;font-weight:850}
-
+.profile-inventory-toggle{width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 14px;border:1px solid #8eaaff45;border-radius:15px;background:linear-gradient(120deg,#334c85,#493c85);color:#fff;font-size:13px;font-weight:850}
+.profile-inventory-toggle-start{display:flex;align-items:center;gap:8px}
+.profile-inventory-toggle-count{margin-left:auto;color:#d1dcff;font-size:10px;font-weight:750}
+.profile-inventory-chevron{width:23px;height:23px;display:grid;place-items:center;border-radius:8px;background:#ffffff13;font-size:16px;transition:transform .2s}
+.profile-inventory-toggle.expanded .profile-inventory-chevron{transform:rotate(180deg)}
 /* Кейсы */
 .cases-ui{display:flex;flex-direction:column;gap:17px}
 .cases-intro{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 140px;align-items:center;gap:8px;min-height:165px;padding:21px;border:1px solid #a1b7ff25;border-radius:23px;background:radial-gradient(ellipse at 78% 65%,#8465ff40,transparent 47%),linear-gradient(135deg,#202c4c,#28264b);box-shadow:0 12px 35px #0003}
@@ -345,7 +347,6 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
   .case-prize-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:330px){.case-grid{grid-template-columns:1fr}.case-cover{height:175px}.cases-search-sort{grid-template-columns:1fr}.cases-intro{grid-template-columns:1fr}.cases-intro-art{display:none}}
-
 /* Апгрейдер */
 .upgrade-ui{display:flex;flex-direction:column;gap:12px}
 .upgrade-page-title{margin:0 2px 1px}
@@ -371,10 +372,19 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
 .u-center-button .gift-fallback{font-size:clamp(35px,12vw,70px)}
 .u-center-name{max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:900}
 .u-center-price{color:#ffcf54;font-size:10px;font-weight:900}
+.u-streak-kicker{color:#8be6ff;font-size:7px;font-weight:950;letter-spacing:1px}
+.u-streak-mult{color:#fff;font-size:20px;font-weight:1000;line-height:1;text-shadow:0 0 15px #53cfff88}
+.u-center-button.streak-mode{gap:2px}
+.u-center-button.streak-mode .gift-art{--gift-size:80px;width:48%;border-radius:18%}
+.u-center-button.streak-mode .u-center-name{font-size:9px}
+.u-center-button.streak-mode .u-center-price{font-size:8px}
 .u-pointer{position:absolute;inset:0;z-index:4;pointer-events:none;will-change:transform}
 .u-pointer svg{position:absolute;bottom:0;left:50%;width:12%;transform:translateX(-50%);filter:drop-shadow(0 0 7px #ffd15c77)}
 .u-wheel.win{filter:drop-shadow(0 0 20px #4ce6ae50)}
 .u-wheel.lose{filter:drop-shadow(0 0 20px #ff668440)}
+.u-wheel.bonus{filter:drop-shadow(0 0 24px #47d7ff72);animation:uBonusPulse .55s ease-in-out 3}
+@keyframes uBonusPulse{50%{filter:drop-shadow(0 0 34px #47d7ffbf)}}
+.u-zone-label{position:absolute;z-index:3;left:50%;bottom:5%;transform:translateX(-50%);padding:3px 7px;border:1px solid #67dfff80;border-radius:7px;background:#0f3454e8;color:#9beeff;font-size:7px;font-weight:950;letter-spacing:.4px;box-shadow:0 0 12px #42caff50;pointer-events:none}
 .u-chance-panel{display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;max-width:290px;margin:12px auto 0;text-align:center}
 .u-chance-panel small{display:block;color:#9aadd1;font-size:9px;font-weight:750}
 .u-chance-panel b{display:block;margin-top:3px;font-size:20px;font-weight:900}
@@ -428,8 +438,8 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
 .u-overlay.open{opacity:1;visibility:visible}
 .u-sheet{position:fixed;z-index:101;bottom:0;left:50%;width:min(100%,560px);max-height:88dvh;display:flex;flex-direction:column;padding:9px 13px calc(15px + env(safe-area-inset-bottom));border:1px solid #35496c;border-bottom:0;border-radius:24px 24px 0 0;background:#161f34;transform:translate(-50%,105%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .u-sheet.open{transform:translate(-50%,0)}
-.u-sheet-handle{width:40px;height:4px;margin:0 auto 12px;border-radius:8px;background:#465b81}
-.u-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.u-sheet-handle{width:40px;height:4px;flex:0 0 auto;margin:0 auto 12px;border-radius:8px;background:#465b81}
+.u-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex:0 0 auto}
 .u-sheet-head h2{margin:0;font-size:17px}
 .u-sheet-close{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:#293958;color:#d1dcf5;font-size:21px}
 .u-sheet-search{width:100%;margin-bottom:8px;padding:10px 11px;border:1px solid #374c70;border-radius:12px;background:#202e49;color:#fff;font-size:11px}
@@ -438,7 +448,7 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
 .u-catalog-tabs button.active{background:#364d7a;color:white}
 .u-sheet-filters{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#a2b5d8;font-size:9px;font-weight:750}
 .u-sheet-filters select{padding:6px;border:1px solid #3a4e71;border-radius:8px;background:#253451;color:#fff;font-size:9px}
-.u-sheet-content{min-height:60px;overflow-y:auto;overscroll-behavior:contain}
+.u-sheet-content{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .u-gift-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-bottom:10px}
 .u-gift-card{position:relative;min-width:0;overflow:hidden;padding:7px;border:1px solid #36496a;border-radius:14px;background:#202e49;text-align:center}
 .u-gift-card.selected{border-color:#839aff;background:#2a3a61}
@@ -474,7 +484,6 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
   .u-gift-grid{gap:5px}
   .u-gift-name,.u-gift-price{font-size:8px}
 }
-
 /* Карточки игр на всю площадь фотографий */
 .game-card{min-height:0;height:auto;aspect-ratio:1/1;isolation:isolate}
 .game-card::before{z-index:1;opacity:1;background:linear-gradient(180deg,rgba(3,8,20,.72) 0%,rgba(3,8,20,.12) 35%,transparent 52%,rgba(3,8,20,.14) 65%,rgba(3,8,20,.82) 100%)}
@@ -487,7 +496,6 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
 .game-card .game-description p{max-width:78%;margin:0;color:#f0f5ff;font-size:13px;line-height:1.45;text-shadow:0 2px 8px #000c}
 .game-card .play-pill{margin-top:11px;padding:10px 16px}
 .upgrade-home-art{display:none!important}
-
 /* Компактный профиль */
 .profile-main-panel{padding:18px 16px!important}
 #profileScreen .profile-row{gap:10px;margin:3px 0 15px}
@@ -497,7 +505,6 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
 #profileScreen .profile-wallet{gap:6px;padding:14px;border-radius:16px;font-size:12px}
 #profileScreen #profileBal{font-size:28px}
 #profileScreen .profile-withdraw-btn{min-height:48px;margin-top:9px;padding:12px;border-radius:15px;font-size:15px}
-
 /* Анимация стандартного медведя */
 .gift-art.bear-animation .gift-fallback,.gift-art.bear-animation img{transform-origin:50% 90%;animation:standardBearBounce 1.8s ease-in-out infinite;will-change:transform}
 @keyframes standardBearBounce{
@@ -506,7 +513,6 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
   50%{transform:translateY(0) rotate(0) scale(.98,1.02)}
   75%{transform:translateY(-3px) rotate(5deg) scale(1.02)}
 }
-
 /* Новая анимация открытия кейса */
 .case-opening-card.case-rolling{animation:caseOpeningThump .58s ease-in-out 2;box-shadow:0 0 30px #8f6dff32,0 12px 28px #0003}
 .case-opening-card.case-rolling .case-detail-cover{animation:caseCoverFlash .85s cubic-bezier(.2,.8,.2,1) 1}
@@ -523,6 +529,33 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
 @keyframes caseWinnerPop{0%{transform:scale(.78) rotate(-7deg);filter:brightness(1)}70%{transform:scale(1.12) rotate(3deg);filter:brightness(1.5)}100%{transform:scale(1) rotate(0);filter:brightness(1.15)}}
 @keyframes caseRewardAppear{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.gift-art.bear-animation .gift-fallback,.gift-art.bear-animation img{animation:none!important}}
+/* Игры в один ряд и компактнее */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.game-card-title{top:12px;left:12px;max-width:78%;font-size:clamp(16px,4.6vw,22px)}
+.game-card .badge{top:41px;left:11px;right:auto;max-width:calc(100% - 22px);padding:5px 7px;font-size:8px}
+.game-card .badge .dot{width:5px;height:5px}
+.game-card .game-description{right:11px;bottom:11px;left:11px}
+.game-card .game-description p{max-width:100%;font-size:10px;line-height:1.35}
+.game-card .play-pill{margin-top:7px;padding:7px 10px;font-size:10px}
+@media(max-width:360px){
+  .grid{gap:8px}
+  .game-card-title{font-size:16px}
+  .game-card .game-description p{font-size:9px}
+  .game-card .play-pill{padding:6px 8px;font-size:9px}
+}
+/* Счётчик мин вместо системного списка Android */
+.mine-count-picker{gap:8px}
+.mine-count-picker label{flex:1;text-align:left}
+.mine-count-stepper{flex:1.25!important;display:grid;grid-template-columns:36px minmax(56px,1fr) 36px;align-items:center;gap:5px}
+.mine-count-stepper button{min-height:42px;padding:0;border-radius:12px;color:#dbe7ff;font-size:23px;font-weight:800}
+.mine-count-current{min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #718eea45;border-radius:12px;background:#111d35;color:#fff}
+.mine-count-current svg{width:25px;height:25px;flex:0 0 25px;filter:drop-shadow(0 3px 4px #0004)}
+.mine-count-current b{font-size:15px;font-weight:950}
+.mine-count-stepper button:disabled{opacity:.5}
+/* Дополнительная прокрутка нижних подарков в апгрейдере */
+.u-sheet{max-height:88dvh}
+.u-sheet-content{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){.u-wheel.bonus{animation:none!important}}
 </style>
 </head>
 <body>
@@ -550,7 +583,7 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
 </svg>
 <header>
   <div class="logo">JerUp</div>
-  <div class="bal"><span class="dot"></span><span id="bal">0</span></div>
+  <div class="bal" aria-label="Пользователей онлайн"><span class="dot"></span><span id="onlineHeader">0</span><span class="online-word">онлайн</span></div>
   <div class="spacer"></div>
   <div class="chip"><span class="star">★</span> <span id="chipBal">0</span></div>
   <button class="btn-top" onclick="openDeposit()">Пополнить</button>
@@ -589,7 +622,7 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
         <button class="u-fast" id="uFast" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg>Быстрый режим</button>
         <button class="u-sound" id="uSound" type="button">Звук: вкл.</button><button class="u-info" id="uInfo" type="button" aria-label="Правила">i</button>
       </div>
-      <div class="u-wheel" id="uWheel"><div class="u-ticks"></div><div class="u-ring" id="uRing"></div><div class="u-center"><button class="u-center-button" id="uCenterButton" type="button"></button></div>
+      <div class="u-wheel" id="uWheel"><div class="u-ticks"></div><div class="u-ring" id="uRing"></div><div class="u-center"><button class="u-center-button" id="uCenterButton" type="button"></button></div><div class="u-zone-label" id="uZoneLabel">×2</div>
         <div class="u-pointer" id="uPointer"><svg viewBox="0 0 60 82"><defs><linearGradient id="uGoldArrow" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#dd9928"/><stop offset="50%" stop-color="#fff0a0"/><stop offset="100%" stop-color="#efb33d"/></linearGradient></defs><path d="M30 4L56 75Q30 61 4 75Z" fill="url(#uGoldArrow)" stroke="#93662d" stroke-width="5" stroke-linejoin="round"/><path d="M30 5L55 74Q30 60 5 74Z" fill="url(#uGoldArrow)" stroke="#fff2b6" stroke-width="2" stroke-linejoin="round"/><path d="M30 13L37 60Q30 57 23 60Z" fill="#fff8dc"/></svg></div>
       </div>
       <div class="u-chance-panel"><div><small>Шанс успеха</small><b id="uChance">0%</b></div><div class="u-separator"></div><div><small>Множитель</small><b id="uMultiplier">×2</b></div></div>
@@ -623,7 +656,11 @@ nav button.active svg{transform:scale(1.07);filter:drop-shadow(0 0 5px #ffffff33
   <div class="panel profile-main-panel">
     <div class="profile-row"><div class="profile-avatar" id="profileAvatar">?</div><div><div class="profile-name" id="profileName">Игрок</div><div class="profile-id" id="profileUsername">@—</div></div></div>
     <div class="profile-wallet"><span>Ваш баланс</span><b id="profileBal">0 ★</b></div>
-    <button class="profile-inventory-toggle" id="profileInventoryToggle" type="button" onclick="toggleProfileInventory()" aria-expanded="false">🎁 Инвентарь</button>
+    <button class="profile-inventory-toggle" id="profileInventoryToggle" type="button" onclick="toggleProfileInventory()" aria-expanded="false">
+      <span class="profile-inventory-toggle-start"><span>🎁</span><span class="profile-inventory-toggle-label">Инвентарь</span></span>
+      <span class="profile-inventory-toggle-count" id="profileInventoryCount">0 шт.</span>
+      <span class="profile-inventory-chevron">⌄</span>
+    </button>
     <button class="big-btn profile-withdraw-btn" onclick="openWithdraw()">Вывести звёзды</button>
   </div>
   <div class="panel profile-inventory-panel hidden" id="profileInventoryPanel">
@@ -658,105 +695,245 @@ const tg=window.Telegram&&Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand()}catch(e){}}
 const API='https://jerup-server.onrender.com';
 let balance=0;
-const balEl=document.getElementById('bal'),chipBalEl=document.getElementById('chipBal'),profileBalEl=document.getElementById('profileBal');
+const chipBalEl=document.getElementById('chipBal'),profileBalEl=document.getElementById('profileBal');
+
+async function apiPost(path,payload={}){
+  if(!tg?.initData)throw new Error('Открой приложение в Telegram');
+  const response=await fetch(API+path,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({...payload,initData:tg.initData})
+  });
+  let json;
+  try{json=await response.json()}catch(e){throw new Error('Сервер вернул некорректный ответ')}
+  if(!response.ok)throw new Error(json?.error||'Ошибка сервера');
+  if(json?.error)throw new Error(json.error);
+  return json;
+}
+
 function updateBalance(){
   const shown=typeof fmtStars==='function'?fmtStars(balance):String(balance);
-  balEl.textContent=shown;chipBalEl.textContent=shown;
+  chipBalEl.textContent=shown;
   if(profileBalEl)profileBalEl.textContent=shown+' ★';
   if(typeof window.__jerupGiftUIRefresh==='function')window.__jerupGiftUIRefresh();
 }
-function waitForInitData(cb){if(tg?.initData){cb();return}let tries=0;const iv=setInterval(()=>{tries++;if(tg?.initData){clearInterval(iv);cb()}else if(tries>20){clearInterval(iv);cb()}},250)}
+function waitForInitData(cb){
+  if(tg?.initData){cb();return}
+  let tries=0;
+  const interval=setInterval(()=>{
+    tries++;
+    if(tg?.initData){clearInterval(interval);cb()}
+    else if(tries>20){clearInterval(interval);cb()}
+  },250);
+}
 async function loadProfile(){
   if(!tg?.initData)return;
   try{
-    const r=await fetch(API+'/me',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})});
-    const j=await r.json();
-    if(typeof j.bal==='number'){balance=j.bal;updateBalance()}
-    document.getElementById('profileName').textContent=j.firstName||'Игрок';
-    document.getElementById('profileUsername').textContent=j.username?('@'+j.username):'@—';
-    if(j.photoUrl){document.getElementById('profileAvatar').innerHTML=`<img src="${j.photoUrl}" alt="">`;document.getElementById('headerAvatar').innerHTML=`<img src="${j.photoUrl}" alt="">`}
-    else{const n=(j.firstName||'И')[0].toUpperCase();document.getElementById('profileAvatar').textContent=n;document.getElementById('headerAvatar').textContent=n}
+    const json=await apiPost('/me');
+    if(typeof json.bal==='number'){balance=json.bal;updateBalance()}
+    document.getElementById('profileName').textContent=json.firstName||'Игрок';
+    document.getElementById('profileUsername').textContent=json.username?('@'+json.username):'@—';
+    if(json.photoUrl){
+      document.getElementById('profileAvatar').innerHTML=`<img src="${json.photoUrl}" alt="">`;
+      document.getElementById('headerAvatar').innerHTML=`<img src="${json.photoUrl}" alt="">`;
+    }else{
+      const initial=(json.firstName||'И')[0].toUpperCase();
+      document.getElementById('profileAvatar').textContent=initial;
+      document.getElementById('headerAvatar').textContent=initial;
+    }
   }catch(e){}
 }
 let heartbeatStarted=false;
-function startHeartbeat(){if(heartbeatStarted||!tg?.initData)return;heartbeatStarted=true;const send=()=>fetch(API+'/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})}).catch(()=>{});send();setInterval(send,30000)}
-async function loadOnline(){try{const r=await fetch(API+'/online');const j=await r.json();document.getElementById('onlineCount').textContent=j.count??0}catch(e){}}
-waitForInitData(()=>{loadProfile();startHeartbeat();loadOnline();setInterval(loadOnline,15000)});
+function startHeartbeat(){
+  if(heartbeatStarted||!tg?.initData)return;
+  heartbeatStarted=true;
+  const send=()=>fetch(API+'/heartbeat',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({initData:tg.initData})
+  }).catch(()=>{});
+  send();
+  setInterval(send,30000);
+}
+async function loadOnline(){
+  try{
+    const response=await fetch(API+'/online');
+    const json=await response.json();
+    const count=Number(json.count)||0;
+    document.getElementById('onlineHeader').textContent=fmtStars(count);
+    document.getElementById('onlineCount').textContent=fmtStars(count);
+  }catch(e){}
+}
+waitForInitData(()=>{
+  loadProfile();
+  refreshServerInventory();
+  startHeartbeat();
+  loadOnline();
+  setInterval(loadOnline,15000);
+});
+
 function showTab(id,btn){
-  ['menu','gameScreen','casesScreen','upgradeScreen','profileScreen','depositScreen','withdrawScreen'].forEach(s=>{const el=document.getElementById(s);if(el)el.classList.add('hidden')});
-  if(id){const el=document.getElementById(id);if(el)el.classList.remove('hidden')}
-  document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('active'));
+  ['menu','gameScreen','casesScreen','upgradeScreen','profileScreen','depositScreen','withdrawScreen'].forEach(screen=>{
+    const element=document.getElementById(screen);
+    if(element)element.classList.add('hidden');
+  });
+  if(id){
+    const element=document.getElementById(id);
+    if(element)element.classList.remove('hidden');
+  }
+  document.querySelectorAll('#mainNav button').forEach(button=>button.classList.remove('active'));
   let active=btn||null;
-  if(!active){if(id==='menu'||id==='gameScreen'||id==='upgradeScreen')active=document.getElementById('navGames');else if(id==='casesScreen')active=document.getElementById('navCases');else if(id==='profileScreen'||id==='withdrawScreen')active=document.getElementById('navProfile')}
+  if(!active){
+    if(id==='menu'||id==='gameScreen'||id==='upgradeScreen')active=document.getElementById('navGames');
+    else if(id==='casesScreen')active=document.getElementById('navCases');
+    else if(id==='profileScreen'||id==='withdrawScreen')active=document.getElementById('navProfile');
+  }
   if(active)active.classList.add('active');
 }
 function openMines(){showTab('gameScreen',null);renderMines()}
 function closeGame(){showTab('menu',document.getElementById('navGames'))}
+
 let profileInventoryOpen=false;
+function updateProfileInventoryToggleState(){
+  const button=document.getElementById('profileInventoryToggle');
+  if(!button)return;
+  button.setAttribute('aria-expanded',String(profileInventoryOpen));
+  button.classList.toggle('expanded',profileInventoryOpen);
+  const label=button.querySelector('.profile-inventory-toggle-label');
+  const icon=button.querySelector('.profile-inventory-toggle-start>span:first-child');
+  const chevron=button.querySelector('.profile-inventory-chevron');
+  if(label)label.textContent=profileInventoryOpen?'Скрыть инвентарь':'Инвентарь';
+  if(icon)icon.textContent=profileInventoryOpen?'🙈':'🎁';
+  if(chevron)chevron.textContent=profileInventoryOpen?'⌃':'⌄';
+}
 function toggleProfileInventory(){
   profileInventoryOpen=!profileInventoryOpen;
-  const panel=document.getElementById('profileInventoryPanel'),button=document.getElementById('profileInventoryToggle');
+  const panel=document.getElementById('profileInventoryPanel');
   if(panel)panel.classList.toggle('hidden',!profileInventoryOpen);
-  if(button){button.setAttribute('aria-expanded',String(profileInventoryOpen));button.textContent=profileInventoryOpen?'🙈 Скрыть инвентарь':'🎁 Инвентарь'}
+  updateProfileInventoryToggleState();
   if(profileInventoryOpen&&typeof renderProfileInventory==='function')renderProfileInventory();
 }
 function openProfile(){
-  showTab('profileScreen',document.getElementById('navProfile'));updateBalance();profileInventoryOpen=false;
+  showTab('profileScreen',document.getElementById('navProfile'));
+  updateBalance();
+  profileInventoryOpen=false;
   document.getElementById('profileInventoryPanel')?.classList.add('hidden');
-  const button=document.getElementById('profileInventoryToggle');
-  if(button){button.setAttribute('aria-expanded','false');button.textContent='🎁 Инвентарь'}
+  updateProfileInventoryToggleState();
   if(typeof renderProfileInventory==='function')renderProfileInventory();
+  refreshServerInventory();
 }
 function closeProfile(){showTab('menu',document.getElementById('navGames'))}
 function openDeposit(){
-  showTab('depositScreen',null);const wrap=document.getElementById('depositAmounts');wrap.innerHTML='';
-  [50,100,500,1000].forEach(v=>{const b=document.createElement('button');b.textContent='+'+v+' ★';b.onclick=()=>{document.getElementById('depInput').value=v;updateBonus()};wrap.appendChild(b)});
+  showTab('depositScreen',null);
+  const wrap=document.getElementById('depositAmounts');
+  wrap.innerHTML='';
+  [50,100,500,1000].forEach(value=>{
+    const button=document.createElement('button');
+    button.textContent='+'+value+' ★';
+    button.onclick=()=>{document.getElementById('depInput').value=value;updateBonus()};
+    wrap.appendChild(button);
+  });
   updateBonus();
 }
 function closeDeposit(){showTab('menu',document.getElementById('navGames'))}
 document.getElementById('depInput').addEventListener('input',updateBonus);
-function updateBonus(){const v=Math.max(0,parseInt(document.getElementById('depInput').value)||0);const bonus=Math.floor(v*0.05);document.getElementById('depBonus').textContent=v>=10?`+${bonus} ★ бонус`:'Минимум 10 ★'}
+function updateBonus(){
+  const value=Math.max(0,parseInt(document.getElementById('depInput').value)||0);
+  const bonus=Math.floor(value*0.05);
+  document.getElementById('depBonus').textContent=value>=10?`+${bonus} ★ бонус`:'Минимум 10 ★';
+}
 async function payStars(){
-  const v=Math.max(0,parseInt(document.getElementById('depInput').value)||0),res=document.getElementById('depositRes');
-  if(v<10){res.textContent='Минимум 10★';return}
-  if(!tg?.initData){res.textContent='Открой в Telegram';return}
+  const value=Math.max(0,parseInt(document.getElementById('depInput').value)||0);
+  const result=document.getElementById('depositRes');
+  if(value<10){result.textContent='Минимум 10★';return}
+  if(!tg?.initData){result.textContent='Открой в Telegram';return}
   try{
-    const r=await fetch(API+'/create-invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:v,initData:tg.initData})});
-    const j=await r.json();
-    if(j.invoiceLink){tg.openInvoice(j.invoiceLink,status=>{if(status==='paid'){res.textContent='Оплачено! Баланс обновится...';setTimeout(loadProfile,1500)}else res.textContent='Оплата не завершена'})}
-    else res.textContent=j.error||'Ошибка';
-  }catch(e){res.textContent='Ошибка сети'}
+    const json=await apiPost('/create-invoice',{amount:value});
+    if(json.invoiceLink){
+      tg.openInvoice(json.invoiceLink,status=>{
+        if(status==='paid'){result.textContent='Оплачено! Баланс обновится...';setTimeout(loadProfile,1500)}
+        else result.textContent='Оплата не завершена';
+      });
+    }else result.textContent=json.error||'Ошибка';
+  }catch(e){result.textContent=e.message||'Ошибка сети'}
 }
 function openWithdraw(){showTab('withdrawScreen',null);document.getElementById('wdRes').textContent=''}
 function closeWithdraw(){showTab('profileScreen',document.getElementById('navProfile'))}
 async function submitWithdraw(){
-  const amt=parseInt(document.getElementById('wdAmount').value),res=document.getElementById('wdRes');
-  if(!amt||amt<15){res.textContent='Минимум 15★';return}
-  if(amt>balance){res.textContent='Недостаточно звёзд';return}
-  if(!tg?.initData){res.textContent='Открой в Telegram';return}
+  const amount=parseInt(document.getElementById('wdAmount').value);
+  const result=document.getElementById('wdRes');
+  if(!amount||amount<15){result.textContent='Минимум 15★';return}
+  if(amount>balance){result.textContent='Недостаточно звёзд';return}
+  if(!tg?.initData){result.textContent='Открой в Telegram';return}
   try{
-    const r=await fetch(API+'/withdraw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:amt,initData:tg.initData})}),j=await r.json();
-    if(j.ok){res.textContent='Заявка отправлена';balance=j.bal;updateBalance()}else res.textContent=j.error||'Ошибка';
-  }catch(e){res.textContent='Ошибка сети'}
+    const json=await apiPost('/withdraw',{amount});
+    if(json.ok){result.textContent='Заявка отправлена';balance=Number(json.bal)||0;updateBalance()}
+    else result.textContent=json.error||'Ошибка';
+  }catch(e){result.textContent=e.message||'Ошибка сети'}
 }
 
 /* МИНЫ — серверные запросы и игровая логика оставлены исходными */
 const gameContent=document.getElementById('gameContent');
 let auto=false,running=false,stop=false,game=null,sel=new Set();
 const minesCount=()=>+document.getElementById('mnMines').value;
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const icon=id=>`<svg><use href="#${id}"/></svg>`;
-function mult(n,m){let x=1;for(let k=0;k<n;k++)x*=(25-k)/(25-m-k);return n?Math.floor(x*97)/100:1}
+function mult(n,m){let value=1;for(let k=0;k<n;k++)value*=(25-k)/(25-m-k);return n?Math.floor(value*97)/100:1}
 let audioCtx=null;
-function getAudio(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();return audioCtx}
-function playDing(){try{const ctx=getAudio(),now=ctx.currentTime;[0,0.09].forEach((delay,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(i?1320:1760,now+delay);g.gain.setValueAtTime(0.0001,now+delay);g.gain.exponentialRampToValueAtTime(0.25,now+delay+0.01);g.gain.exponentialRampToValueAtTime(0.0001,now+delay+0.25);o.connect(g);g.connect(ctx.destination);o.start(now+delay);o.stop(now+delay+0.3)})}catch(e){}}
-function playBoom(){try{const ctx=getAudio(),now=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(160,now);o.frequency.exponentialRampToValueAtTime(40,now+0.5);g.gain.setValueAtTime(0.35,now);g.gain.exponentialRampToValueAtTime(0.0001,now+0.6);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+0.65);const bufferSize=ctx.sampleRate*0.4,buffer=ctx.createBuffer(1,bufferSize,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<bufferSize;i++)data[i]=(Math.random()*2-1)*(1-i/bufferSize);const noise=ctx.createBufferSource();noise.buffer=buffer;const nGain=ctx.createGain();nGain.gain.setValueAtTime(0.3,now);nGain.gain.exponentialRampToValueAtTime(0.0001,now+0.4);noise.connect(nGain);nGain.connect(ctx.destination);noise.start(now)}catch(e){}}
-function playWin(){try{const a=document.getElementById('winSound');if(a){a.currentTime=0;a.play().catch(()=>{})}}catch(e){}}
+function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx}
+function playDing(){
+  try{
+    const context=getAudio(),now=context.currentTime;
+    [0,.09].forEach((delay,index)=>{
+      const oscillator=context.createOscillator(),gain=context.createGain();
+      oscillator.type='sine';
+      oscillator.frequency.setValueAtTime(index?1320:1760,now+delay);
+      gain.gain.setValueAtTime(.0001,now+delay);
+      gain.gain.exponentialRampToValueAtTime(.25,now+delay+.01);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+delay+.25);
+      oscillator.connect(gain);gain.connect(context.destination);
+      oscillator.start(now+delay);oscillator.stop(now+delay+.3);
+    });
+  }catch(e){}
+}
+function playBoom(){
+  try{
+    const context=getAudio(),now=context.currentTime,oscillator=context.createOscillator(),gain=context.createGain();
+    oscillator.type='sawtooth';oscillator.frequency.setValueAtTime(160,now);oscillator.frequency.exponentialRampToValueAtTime(40,now+.5);
+    gain.gain.setValueAtTime(.35,now);gain.gain.exponentialRampToValueAtTime(.0001,now+.6);
+    oscillator.connect(gain);gain.connect(context.destination);oscillator.start(now);oscillator.stop(now+.65);
+    const size=context.sampleRate*.4,buffer=context.createBuffer(1,size,context.sampleRate),data=buffer.getChannelData(0);
+    for(let index=0;index<size;index++)data[index]=(Math.random()*2-1)*(1-index/size);
+    const noise=context.createBufferSource();noise.buffer=buffer;
+    const noiseGain=context.createGain();noiseGain.gain.setValueAtTime(.3,now);noiseGain.gain.exponentialRampToValueAtTime(.0001,now+.4);
+    noise.connect(noiseGain);noiseGain.connect(context.destination);noise.start(now);
+  }catch(e){}
+}
+function playWin(){try{const audio=document.getElementById('winSound');if(audio){audio.currentTime=0;audio.play().catch(()=>{})}}catch(e){}}
 const cells=[];
+function setMineCount(value){
+  const input=document.getElementById('mnMines');
+  if(!input)return;
+  const next=clampValue(Math.floor(Number(value)||1),1,10);
+  input.value=String(next);
+  const display=document.getElementById('mnMinesValue');
+  if(display)display.textContent=String(next);
+  sel=new Set([...sel].slice(0,25-next));
+  paint();
+  ui();
+}
 function renderMines(){
   gameContent.innerHTML=`<div class="panel">
     <div class="mine-row"><button id="mManual" class="on">Вручную</button><button id="mAuto">Авто</button></div>
-    <div class="mine-row"><label for="mnMines">Мин на поле</label><select id="mnMines"></select></div>
+    <div class="mine-row mine-count-picker">
+      <label>Мин на поле</label>
+      <div class="mine-count-stepper">
+        <button id="mnMinesMinus" type="button" aria-label="Уменьшить число мин">−</button>
+        <div class="mine-count-current"><span>${icon('bomb')}</span><b id="mnMinesValue">3</b></div>
+        <button id="mnMinesPlus" type="button" aria-label="Увеличить число мин">+</button>
+      </div>
+      <input id="mnMines" type="hidden" value="3">
+    </div>
     <div class="mine-info" id="mnInfo"></div><div class="mine-board" id="mnBoard"></div>
     <div class="mine-row"><button id="mnHalf">½</button><input id="mnBet" type="number" inputmode="numeric" min="5" max="5000" value="5"><button id="mnDbl">×2</button><button id="mnMax">МАКС</button></div>
     <div class="mine-row" id="mnChips"></div>
@@ -764,11 +941,22 @@ function renderMines(){
     <button class="big-btn" id="mnGo"></button><div class="result" id="mnRes"></div>
   </div>`;
   cells.length=0;
-  for(let i=0;i<25;i++){const c=document.createElement('button');c.className='mine-cell2';c.onclick=()=>{if(!auto)return openMine(i);if(running)return;if(sel.has(i))sel.delete(i);else if(sel.size<25-minesCount())sel.add(i);paint();ui()};cells.push(c);document.getElementById('mnBoard').append(c)}
-  for(let m=1;m<=10;m++)document.getElementById('mnMines').add(new Option(m,m));
-  document.getElementById('mnMines').value=3;
-  document.getElementById('mnMines').onchange=()=>{sel=new Set([...sel].slice(0,25-minesCount()));paint();ui()};
-  [5,10,50,100,500].forEach(v=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>document.getElementById('mnBet').value=v;document.getElementById('mnChips').append(b)});
+  for(let index=0;index<25;index++){
+    const cell=document.createElement('button');
+    cell.className='mine-cell2';
+    cell.onclick=()=>{if(!auto)return openMine(index);if(running)return;if(sel.has(index))sel.delete(index);else if(sel.size<25-minesCount())sel.add(index);paint();ui()};
+    cells.push(cell);
+    document.getElementById('mnBoard').append(cell);
+  }
+  document.getElementById('mnMines').value='3';
+  document.getElementById('mnMinesMinus').onclick=()=>setMineCount(minesCount()-1);
+  document.getElementById('mnMinesPlus').onclick=()=>setMineCount(minesCount()+1);
+  [5,10,50,100,500].forEach(value=>{
+    const button=document.createElement('button');
+    button.textContent=value;
+    button.onclick=()=>document.getElementById('mnBet').value=value;
+    document.getElementById('mnChips').append(button);
+  });
   document.getElementById('mnBet').onchange=getBet;
   document.getElementById('mnHalf').onclick=()=>{document.getElementById('mnBet').value=Math.max(5,Math.floor(getBet()/2));getBet()};
   document.getElementById('mnDbl').onclick=()=>{document.getElementById('mnBet').value=Math.min(5000,getBet()*2);getBet()};
@@ -778,46 +966,95 @@ function renderMines(){
   document.getElementById('mnGo').onclick=()=>{if(running){stop=true;return}if(auto)return runAuto();game&&game.active?finish(true):start()};
   auto=false;running=false;stop=false;game=null;sel=new Set();paint();ui();
 }
-function getBet(){const el=document.getElementById('mnBet'),v=Math.min(5000,Math.max(5,Math.floor(+el.value)||5));el.value=v;return v}
-function paint(){cells.forEach((c,i)=>{c.innerHTML='';c.className='mine-cell2'+(auto&&sel.has(i)?' sel':'');c.disabled=false})}
+function getBet(){
+  const element=document.getElementById('mnBet');
+  const value=Math.min(5000,Math.max(5,Math.floor(+element.value)||5));
+  element.value=value;
+  return value;
+}
+function paint(){cells.forEach((cell,index)=>{cell.innerHTML='';cell.className='mine-cell2'+(auto&&sel.has(index)?' sel':'');cell.disabled=false})}
 function ui(){
   const busy=!!game||running;
-  ['mnMines','mnBet','mnHalf','mnDbl','mnMax','mnRounds','mManual','mAuto'].forEach(i=>{const el=document.getElementById(i);if(el)el.disabled=busy});
-  [...document.getElementById('mnChips').children].forEach(b=>b.disabled=busy);
+  ['mnMines','mnMinesMinus','mnMinesPlus','mnBet','mnHalf','mnDbl','mnMax','mnRounds','mManual','mAuto'].forEach(id=>{const element=document.getElementById(id);if(element)element.disabled=busy});
+  [...document.getElementById('mnChips').children].forEach(button=>button.disabled=busy);
   document.getElementById('mnAutoRow').hidden=!auto;
-  document.getElementById('mManual').className=auto?'':'on';document.getElementById('mAuto').className=auto?'on':'';
-  const m=minesCount(),n=game?game.opened.length:auto?sel.size:0;
+  document.getElementById('mManual').className=auto?'':'on';
+  document.getElementById('mAuto').className=auto?'on':'';
+  const mineTotal=minesCount(),opened=game?game.opened.length:auto?sel.size:0;
   document.getElementById('mnGo').textContent=running?'Остановить':auto?'Запустить авто':game?(game.opened.length?`Забрать ${Math.floor(game.bet*game.mult)} ⭐`:'Откройте клетку'):'Играть';
   document.getElementById('mnGo').disabled=!auto&&!!game&&!game.opened.length;
-  document.getElementById('mnInfo').innerHTML=auto?`<span>Выбрано клеток: ${n}</span><b>×${mult(n,m).toFixed(2)}</b>`:`<span>Сейчас <b>×${mult(n,m).toFixed(2)}</b></span><span>Следующий ×${n<25-m?mult(n+1,m).toFixed(2):'—'}</span>`;
+  document.getElementById('mnInfo').innerHTML=auto?`<span>Выбрано клеток: ${opened}</span><b>×${mult(opened,mineTotal).toFixed(2)}</b>`:`<span>Сейчас <b>×${mult(opened,mineTotal).toFixed(2)}</b></span><span>Следующий ×${opened<25-mineTotal?mult(opened+1,mineTotal).toFixed(2):'—'}</span>`;
 }
 async function start(){
-  const bet=getBet();if(!tg?.initData){alert('Открой в Telegram');return false}
-  try{const r=await fetch(API+'/mines/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bet,mines:minesCount(),initData:tg.initData})}),j=await r.json();if(j.error){alert(j.error);return false}balance=j.bal;updateBalance();paint();game={bet,mines:minesCount(),opened:[],mult:1,active:true};ui();return true}catch(e){alert('Ошибка сети');return false}
-}
-function show(i,type){cells[i].innerHTML=icon(type);cells[i].classList.add(type==='gem'?'gem':'boom')}
-async function finish(won){
-  if(!won){game=null;ui();return}if(!tg?.initData)return;
+  const bet=getBet();
+  if(!tg?.initData){alert('Открой в Telegram');return false}
   try{
-    const r=await fetch(API+'/mines/cashout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})}),j=await r.json();
-    if(j.error){alert(j.error);return}balance=j.bal;updateBalance();game.opened.forEach(i=>show(i,'gem'));const{field}=j;
-    cells.forEach((c,i)=>{if(game.opened.includes(i))return;c.innerHTML=icon(field[i]?'bomb':'gem');c.classList.add('faded')});
-    const res=document.getElementById('mnRes');res.textContent=`Выигрыш ${j.win} ⭐ (×${j.mult.toFixed(2)})`;res.style.color='#22c55e';playWin();game=null;ui();
+    const response=await fetch(API+'/mines/start',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({bet,mines:minesCount(),initData:tg.initData})
+    });
+    const json=await response.json();
+    if(json.error){alert(json.error);return false}
+    balance=json.bal;updateBalance();paint();
+    game={bet,mines:minesCount(),opened:[],mult:1,active:true};ui();
+    return true;
+  }catch(e){alert('Ошибка сети');return false}
+}
+function show(index,type){cells[index].innerHTML=icon(type);cells[index].classList.add(type==='gem'?'gem':'boom')}
+async function finish(won){
+  if(!won){game=null;ui();return}
+  if(!tg?.initData)return;
+  try{
+    const response=await fetch(API+'/mines/cashout',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({initData:tg.initData})
+    });
+    const json=await response.json();
+    if(json.error){alert(json.error);return}
+    balance=json.bal;updateBalance();game.opened.forEach(index=>show(index,'gem'));
+    const field=json.field;
+    cells.forEach((cell,index)=>{if(game.opened.includes(index))return;cell.innerHTML=icon(field[index]?'bomb':'gem');cell.classList.add('faded')});
+    const result=document.getElementById('mnRes');
+    result.textContent=`Выигрыш ${json.win} ⭐ (×${json.mult.toFixed(2)})`;
+    result.style.color='#22c55e';playWin();game=null;ui();
   }catch(e){alert('Ошибка сети')}
 }
-async function openMine(i){
-  if(!game||!game.active||game.opened.includes(i))return;
+async function openMine(index){
+  if(!game||!game.active||game.opened.includes(index))return;
   try{
-    const r=await fetch(API+'/mines/open',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cell:i,initData:tg.initData})}),j=await r.json();
-    if(j.error){alert(j.error);return}balance=j.bal;updateBalance();
-    if(j.boom){show(i,'bomb');playBoom();const field=j.field;cells.forEach((c,k)=>{if(k===i)return;c.innerHTML=icon(field[k]?'bomb':'gem');c.classList.add('faded')});const res=document.getElementById('mnRes');res.textContent='Мина! Ставка сгорела';res.style.color='#ff2e63';game=null;ui()}
-    else{show(i,'gem');playDing();game.opened.push(i);game.mult=j.mult;if(j.autoWin){const res=document.getElementById('mnRes');res.textContent=`Выигрыш ${j.win} ⭐ (×${j.mult.toFixed(2)})`;res.style.color='#22c55e';playWin();game=null;ui()}else ui()}
+    const response=await fetch(API+'/mines/open',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({cell:index,initData:tg.initData})
+    });
+    const json=await response.json();
+    if(json.error){alert(json.error);return}
+    balance=json.bal;updateBalance();
+    if(json.boom){
+      show(index,'bomb');playBoom();const field=json.field;
+      cells.forEach((cell,cellIndex)=>{if(cellIndex===index)return;cell.innerHTML=icon(field[cellIndex]?'bomb':'gem');cell.classList.add('faded')});
+      const result=document.getElementById('mnRes');result.textContent='Мина! Ставка сгорела';result.style.color='#ff2e63';game=null;ui();
+    }else{
+      show(index,'gem');playDing();game.opened.push(index);game.mult=json.mult;
+      if(json.autoWin){
+        const result=document.getElementById('mnRes');
+        result.textContent=`Выигрыш ${json.win} ⭐ (×${json.mult.toFixed(2)})`;
+        result.style.color='#22c55e';playWin();game=null;ui();
+      }else ui();
+    }
   }catch(e){alert('Ошибка сети')}
 }
 async function runAuto(){
   if(!sel.size){alert('Сначала отметьте клетки на поле');return}
   running=true;stop=false;
-  for(let r=+document.getElementById('mnRounds').value;r>0&&!stop;r--){if(!await start())break;for(const i of sel){await wait(300);if(!game||!game.active)break;await openMine(i)}if(game&&game.active)await finish(true);await wait(1300)}
+  for(let round=+document.getElementById('mnRounds').value;round>0&&!stop;round--){
+    if(!await start())break;
+    for(const index of sel){await wait(300);if(!game||!game.active)break;await openMine(index)}
+    if(game&&game.active)await finish(true);
+    await wait(1300);
+  }
   running=false;paint();ui();
 }
 
@@ -840,8 +1077,8 @@ const UPG_GIFTS=Object.freeze([
   ["eternalrose","Eternal Rose",2500,"🌹"],["genielamp","Genie Lamp",10000,"🪔"],["lowrider","Low Rider",20000,"🚙"],
   ["jollychimp","Jolly Chimp",35000,"🐒"],["iongem","Ion Gem",75000,"💎"],["preciouspeach","Precious Peach",150000,"🍑"],
   ["heartlocket","Heart Locket",350000,"💖"]
-].map(([slug,name,price,icon,standard])=>Object.freeze({slug,name,price,icon,standard:!!standard})));
-const UPG_GIFT_MAP=new Map(UPG_GIFTS.map(g=>[g.slug,g]));
+].map(([slug,name,price,emoji,standard])=>Object.freeze({slug,name,price,icon:emoji,standard:!!standard})));
+const UPG_GIFT_MAP=new Map(UPG_GIFTS.map(gift=>[gift.slug,gift]));
 const STANDARD_IMAGE_META={
   "standard-heart":{tg:["2764-fe0f","2764"],tgFile:"red-heart_2764-fe0f"},
   "standard-bear":{tg:["1f9f8"],tgFile:"teddy-bear_1f9f8"},
@@ -857,7 +1094,11 @@ const STANDARD_IMAGE_META={
 };
 const CASE_TO_GIFT={heart:"standard-heart",bear:"standard-bear",gift:"standard-gift",rose:"standard-rose",cake:"standard-cake",bouquet:"standard-bouquet",rocket:"standard-rocket",champagne:"standard-champagne",trophy:"standard-trophy",ring:"standard-ring",diamond:"standard-diamond"};
 const CASE_ICON_OVERRIDES={cookieheart:"💝",astralshard:"💠",scaredcat:"🐱"};
-const CASE_STAR_REWARDS={star_1:{name:"1 звезда",type:"stars",amount:1},star_20:{name:"20 звёзд",type:"stars",amount:20},star_50:{name:"50 звёзд",type:"stars",amount:50}};
+const CASE_STAR_REWARDS={
+  star_1:{name:"1 звезда",type:"stars",amount:1},
+  star_20:{name:"20 звёзд",type:"stars",amount:20},
+  star_50:{name:"50 звёзд",type:"stars",amount:50}
+};
 const caseDrop=(id,weight)=>({id,weight});
 const CASES=[
   {id:"pocket",title:"Подарочный старт",cost:24,description:"Недорогой кейс со стандартными подарками и NFT.",theme:"rose",categories:["standard","nft"],cover:["gift","bear","rose","snowglobe"],drops:[caseDrop("heart",2500),caseDrop("bear",2500),caseDrop("gift",2500),caseDrop("rose",2490),caseDrop("snowglobe",10)]},
@@ -881,18 +1122,19 @@ const CASES=[
   {id:"pepe",title:"Плюшевый джекпот",cost:95000,description:"Большие коллекционные подарки и Plush Pepe.",theme:"mint",categories:["nft"],cover:["scaredcat","durovscap","heroichelmet","plushpepe"],drops:[caseDrop("plushpepe",1500),caseDrop("durovscap",1800),caseDrop("scaredcat",1800),caseDrop("heroichelmet",1500),caseDrop("astralshard",1300),caseDrop("magicpotion",900),caseDrop("nailbracelet",700),caseDrop("swisswatch",500)]}
 ];
 
-const GIFT_STORE_KEY="JERUP_GIFT_INVENTORY_V1",UPGRADE_PREFS_KEY="JERUP_UPGRADE_PREFS_V1";
-const fmtStars=n=>Number(n||0).toLocaleString("ru-RU",{maximumFractionDigits:2});
-const round2=n=>Math.round((Number(n)||0)*100)/100;
-const clampValue=(n,min,max)=>Math.max(min,Math.min(max,n));
-function escHTML(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const GIFT_STORE_KEY="JERUP_GIFT_INVENTORY_V1";
+const UPGRADE_PREFS_KEY="JERUP_UPGRADE_PREFS_V1";
+const fmtStars=value=>Number(value||0).toLocaleString("ru-RU",{maximumFractionDigits:2});
+const round2=value=>Math.round((Number(value)||0)*100)/100;
+const clampValue=(value,min,max)=>Math.max(min,Math.min(max,value));
+function escHTML(value){return String(value==null?"":value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
 function localRead(key){try{return localStorage.getItem(key)}catch(e){return null}}
 function localWrite(key,value){try{localStorage.setItem(key,value);return true}catch(e){return false}}
 function normalizeGiftText(value){return String(value||"").toLowerCase().replace(/[^a-z0-9а-яё]/gi,"")}
 function canonicalGiftId(value){
   if(value&&typeof value==="object"){
-    const candidates=[value.itemId,value.giftId,value.slug,value.nftSlug,value.id,value.name,value.title];
-    for(const c of candidates){const found=canonicalGiftId(c);if(found)return found}
+    const candidates=[value.itemId,value.giftId,value.slug,value.nftSlug,value.id,value.name,value.title,value.gift_slug,value.gift_name];
+    for(const candidate of candidates){const found=canonicalGiftId(candidate);if(found)return found}
     return null;
   }
   if(value==null)return null;
@@ -900,29 +1142,51 @@ function canonicalGiftId(value){
   if(UPG_GIFT_MAP.has(raw))return raw;
   if(CASE_TO_GIFT[raw])return CASE_TO_GIFT[raw];
   const key=normalizeGiftText(raw);
-  for(const gift of UPG_GIFTS){if(normalizeGiftText(gift.slug)===key||normalizeGiftText(gift.name)===key)return gift.slug}
+  for(const gift of UPG_GIFTS){
+    if(normalizeGiftText(gift.slug)===key||normalizeGiftText(gift.name)===key)return gift.slug;
+  }
   return null;
 }
 function parseLocalJSON(key,fallback){try{const value=localRead(key);return value?JSON.parse(value):fallback}catch(e){return fallback}}
 function loadUnifiedInventory(){
   const savedRaw=localRead(GIFT_STORE_KEY),result=Object.create(null);
-  const add=(id,count)=>{const slug=canonicalGiftId(id),n=Math.max(0,Math.floor(Number(count)||0));if(slug&&n)result[slug]=(result[slug]||0)+n};
+  const add=(id,count)=>{
+    const slug=canonicalGiftId(id),number=Math.max(0,Math.floor(Number(count)||0));
+    if(slug&&number)result[slug]=(result[slug]||0)+number;
+  };
   if(savedRaw!==null){
-    try{const saved=JSON.parse(savedRaw),inv=saved&&saved.inventory?saved.inventory:saved;if(Array.isArray(inv))inv.forEach(item=>add(item,1));else if(inv&&typeof inv==="object")Object.entries(inv).forEach(([id,count])=>add(id,count));return result}catch(e){}
+    try{
+      const saved=JSON.parse(savedRaw),inventory=saved&&saved.inventory?saved.inventory:saved;
+      if(Array.isArray(inventory))inventory.forEach(item=>add(item,1));
+      else if(inventory&&typeof inventory==="object")Object.entries(inventory).forEach(([id,count])=>add(id,count));
+      return result;
+    }catch(e){}
   }
   const seen=new Set();
   const addRecords=records=>{
     if(!Array.isArray(records))return;
-    records.forEach(record=>{const id=canonicalGiftId(record);if(!id)return;const uid=record&&typeof record==="object"?(record._caseUid||record.caseUid||record.uid||null):null;if(uid&&seen.has(String(uid)))return;if(uid)seen.add(String(uid));add(id,record&&typeof record==="object"?(record.count||record.amount||1):1)});
+    records.forEach(record=>{
+      const id=canonicalGiftId(record);
+      if(!id)return;
+      const uid=record&&typeof record==="object"?(record._caseUid||record.caseUid||record.uid||null):null;
+      if(uid&&seen.has(String(uid)))return;
+      if(uid)seen.add(String(uid));
+      add(id,record&&typeof record==="object"?(record.count||record.amount||1):1);
+    });
   };
   const oldUpgrade=parseLocalJSON("STAR_UPGRADE_NEW_UI_V3",null);
-  if(oldUpgrade&&oldUpgrade.inventory){if(Array.isArray(oldUpgrade.inventory))addRecords(oldUpgrade.inventory);else if(typeof oldUpgrade.inventory==="object")Object.entries(oldUpgrade.inventory).forEach(([id,count])=>add(id,count))}
+  if(oldUpgrade&&oldUpgrade.inventory){
+    if(Array.isArray(oldUpgrade.inventory))addRecords(oldUpgrade.inventory);
+    else if(typeof oldUpgrade.inventory==="object")Object.entries(oldUpgrade.inventory).forEach(([id,count])=>add(id,count));
+  }
   const oldCases=parseLocalJSON("STAR_CASES_DATA_V2",null);
   if(oldCases&&Array.isArray(oldCases.inventory))addRecords(oldCases.inventory);
   if(oldUpgrade&&Array.isArray(oldUpgrade.inventory))addRecords(oldUpgrade.inventory);
   return result;
 }
 let giftInventory=loadUnifiedInventory();
+let serverInventoryItems=[];
+let serverInventoryReady=false;
 function saveUnifiedInventory(){localWrite(GIFT_STORE_KEY,JSON.stringify({inventory:giftInventory}))}
 function inventoryQty(id){const slug=canonicalGiftId(id);return slug?Math.max(0,Number(giftInventory[slug])||0):0}
 function addGiftInventory(id,amount=1,persist=true){
@@ -936,81 +1200,210 @@ function addGiftInventory(id,amount=1,persist=true){
 function removeGiftInventory(id,amount=1,persist=true){
   const slug=canonicalGiftId(id),count=Math.max(0,Math.floor(Number(amount)||0));
   if(!slug||!count||inventoryQty(slug)<count)return false;
-  const left=inventoryQty(slug)-count;if(left)giftInventory[slug]=left;else delete giftInventory[slug];
-  if(persist)saveUnifiedInventory();return true;
+  const left=inventoryQty(slug)-count;
+  if(left)giftInventory[slug]=left;else delete giftInventory[slug];
+  if(persist)saveUnifiedInventory();
+  return true;
 }
-function totalInventoryCount(){return UPG_GIFTS.reduce((sum,g)=>sum+inventoryQty(g.slug),0)}
-function totalInventoryValue(){return UPG_GIFTS.reduce((sum,g)=>sum+g.price*inventoryQty(g.slug),0)}
+function totalInventoryCount(){return UPG_GIFTS.reduce((sum,gift)=>sum+inventoryQty(gift.slug),0)}
+function totalInventoryValue(){return UPG_GIFTS.reduce((sum,gift)=>sum+gift.price*inventoryQty(gift.slug),0)}
+function getServerGiftSlug(item){return canonicalGiftId(item&&(item.gift_slug||item.gift_name||item.slug))}
+function serverInventoryCount(id){
+  const slug=canonicalGiftId(id);
+  if(!slug)return 0;
+  return serverInventoryItems.reduce((sum,item)=>sum+(getServerGiftSlug(item)===slug?1:0),0);
+}
+function findServerInventoryItem(id){
+  const slug=canonicalGiftId(id);
+  if(!slug)return null;
+  return serverInventoryItems.find(item=>getServerGiftSlug(item)===slug&&item.id!=null)||null;
+}
+function serverInventoryValue(){
+  return serverInventoryItems.reduce((sum,item)=>{
+    const slug=getServerGiftSlug(item),gift=UPG_GIFT_MAP.get(slug);
+    return sum+(Number(item.price)||(gift?gift.price:0));
+  },0);
+}
+async function refreshServerInventory(){
+  if(!tg?.initData)return false;
+  try{
+    const json=await apiPost('/inventory');
+    if(!Array.isArray(json.items))return false;
+    serverInventoryItems=json.items.filter(item=>getServerGiftSlug(item)&&item.id!=null);
+    const remoteCounts=Object.create(null);
+    serverInventoryItems.forEach(item=>{
+      const slug=getServerGiftSlug(item);
+      if(slug)remoteCounts[slug]=(remoteCounts[slug]||0)+1;
+    });
+    const allSlugs=new Set([...Object.keys(giftInventory),...Object.keys(remoteCounts)]);
+    allSlugs.forEach(slug=>{
+      const count=Math.max(Number(giftInventory[slug])||0,Number(remoteCounts[slug])||0);
+      if(count)giftInventory[slug]=count;else delete giftInventory[slug];
+    });
+    serverInventoryReady=true;
+    saveUnifiedInventory();
+    updateProfileInventoryToggleCount();
+    renderProfileInventory();
+    if(typeof window.__jerupGiftUIRefresh==='function')window.__jerupGiftUIRefresh();
+    return true;
+  }catch(e){return false}
+}
 function giftImageSources(slug){
-  const gift=UPG_GIFT_MAP.get(canonicalGiftId(slug));if(!gift)return[];
-  if(!gift.standard)return[1,2,3,5,10,25,50,100].map(n=>"https://nft.fragment.com/gift/"+gift.slug+"-"+n+".medium.jpg");
+  const gift=UPG_GIFT_MAP.get(canonicalGiftId(slug));
+  if(!gift)return[];
+  if(!gift.standard)return[1,2,3,5,10,25,50,100].map(number=>"https://nft.fragment.com/gift/"+gift.slug+"-"+number+".medium.jpg");
   const meta=STANDARD_IMAGE_META[gift.slug]||{},sources=[];
   (meta.tg||[]).forEach(code=>sources.push("https://telegram.org/img/emoji/64/"+code+".png"));
-  if(meta.tgFile){sources.push("https://em-content.zobj.net/source/telegram/386/"+meta.tgFile+".webp");sources.push("https://em-content.zobj.net/source/telegram/386/"+meta.tgFile+".png")}
+  if(meta.tgFile){
+    sources.push("https://em-content.zobj.net/source/telegram/386/"+meta.tgFile+".webp");
+    sources.push("https://em-content.zobj.net/source/telegram/386/"+meta.tgFile+".png");
+  }
   (meta.tg||[]).forEach(code=>sources.push("https://fonts.gstatic.com/s/e/notoemoji/latest/"+code.replace(/-/g,"_")+"/512.webp"));
   return sources;
 }
 function giftArtHTML(id,mode="upgrade",flat=false){
   const key=String(id||"");
-  if(CASE_STAR_REWARDS[key]){const reward=CASE_STAR_REWARDS[key];return `<div class="case-star-art${flat?" flat":""}" title="${escHTML(reward.name)}"><span class="case-star-coin">★</span><small>+${reward.amount}</small></div>`}
-  const slug=canonicalGiftId(id),gift=UPG_GIFT_MAP.get(slug);if(!gift)return"";
-  const emoji=mode==="case"?(CASE_ICON_OVERRIDES[slug]||gift.icon):gift.icon,bearClass=slug==="standard-bear"?" bear-animation":"";
+  if(CASE_STAR_REWARDS[key]){
+    const reward=CASE_STAR_REWARDS[key];
+    return `<div class="case-star-art${flat?" flat":""}" title="${escHTML(reward.name)}"><span class="case-star-coin">★</span><small>+${reward.amount}</small></div>`;
+  }
+  const slug=canonicalGiftId(id),gift=UPG_GIFT_MAP.get(slug);
+  if(!gift)return"";
+  const emoji=mode==="case"?(CASE_ICON_OVERRIDES[slug]||gift.icon):gift.icon;
+  const bearClass=slug==="standard-bear"?" bear-animation":"";
   return `<div class="gift-art${flat?" flat":""}${bearClass}" title="${escHTML(gift.name)}"><span class="gift-fallback">${escHTML(emoji)}</span><img data-gift-image="${escHTML(slug)}" alt="${escHTML(gift.name)}" decoding="async" referrerpolicy="no-referrer" loading="lazy"></div>`;
 }
 function bindGiftImages(root=document){
   if(!root||!root.querySelectorAll)return;
-  root.querySelectorAll("img[data-gift-image]").forEach(img=>{
-    if(img.dataset.bound==="1")return;img.dataset.bound="1";
-    const sources=giftImageSources(img.dataset.giftImage);let index=0;const wrapper=img.closest(".gift-art");
-    img.addEventListener("load",()=>{if(img.naturalWidth){img.classList.add("loaded");if(wrapper)wrapper.classList.add("has-image")}});
-    img.addEventListener("error",()=>{if(index<sources.length)img.src=sources[index++];else img.remove()});
-    if(sources.length)img.src=sources[index++];else img.remove();
+  root.querySelectorAll("img[data-gift-image]").forEach(image=>{
+    if(image.dataset.bound==="1")return;
+    image.dataset.bound="1";
+    const sources=giftImageSources(image.dataset.giftImage);
+    let index=0;
+    const wrapper=image.closest(".gift-art");
+    image.addEventListener("load",()=>{if(image.naturalWidth){image.classList.add("loaded");if(wrapper)wrapper.classList.add("has-image")}});
+    image.addEventListener("error",()=>{if(index<sources.length)image.src=sources[index++];else image.remove()});
+    if(sources.length)image.src=sources[index++];else image.remove();
   });
 }
 function showGiftToast(message){
-  const el=document.getElementById("giftToast");if(!el)return;el.textContent=message;el.classList.add("show");
-  clearTimeout(showGiftToast.timer);showGiftToast.timer=setTimeout(()=>el.classList.remove("show"),2600);
+  const element=document.getElementById("giftToast");
+  if(!element)return;
+  element.textContent=message;element.classList.add("show");
+  clearTimeout(showGiftToast.timer);
+  showGiftToast.timer=setTimeout(()=>element.classList.remove("show"),2600);
+}
+function updateProfileInventoryToggleCount(){
+  const count=document.getElementById("profileInventoryCount");
+  if(count)count.textContent=totalInventoryCount()+" шт.";
 }
 
 /* Инвентарь профиля */
 function renderProfileInventory(){
-  const root=document.getElementById("profileInventory");if(!root)return;
-  const items=UPG_GIFTS.filter(g=>inventoryQty(g.slug)>0).sort((a,b)=>a.price-b.price),total=totalInventoryValue(),count=totalInventoryCount();
-  if(!items.length){root.innerHTML=`<div class="inventory-summary"><span>Подарков: <strong>0</strong></span><button type="button" disabled>Продать всё</button></div><div class="inventory-empty">Инвентарь пока пуст.<br>Выигранные подарки из кейсов и апгрейдера появятся здесь.</div>`;return}
-  root.innerHTML=`<div class="inventory-summary"><span>Предметов: <strong>${count}</strong> · Стоимость: <strong>${fmtStars(total)} ★</strong></span><button type="button" data-inventory-sell-all>Продать всё</button></div>
-    <div class="profile-inventory-grid">${items.map(g=>`<article class="profile-gift-card">${giftArtHTML(g.slug,"case")}<div class="profile-gift-copy"><strong>${escHTML(g.name)} <span style="color:#9db0d2">×${inventoryQty(g.slug)}</span></strong><small>${fmtStars(g.price)} ★ за предмет</small><em>Общая стоимость: ${fmtStars(g.price*inventoryQty(g.slug))} ★</em></div><div class="inventory-actions"><button class="inventory-use" type="button" data-inventory-use="${g.slug}">В ставку</button><button class="inventory-sell" type="button" data-inventory-sell="${g.slug}">Продать 1</button></div></article>`).join("")}</div>`;
+  const root=document.getElementById("profileInventory");
+  if(!root)return;
+  const items=UPG_GIFTS.filter(gift=>inventoryQty(gift.slug)>0).sort((a,b)=>a.price-b.price);
+  const total=totalInventoryValue(),count=totalInventoryCount();
+  const serverCount=serverInventoryItems.length;
+  const serverValue=serverInventoryValue();
+  updateProfileInventoryToggleCount();
+  if(!items.length){
+    root.innerHTML=`<div class="inventory-summary"><span>Подарков: <strong>0</strong></span><button type="button" disabled>Продать всё</button></div><div class="inventory-empty">Инвентарь пока пуст.<br>Выигранные подарки из кейсов и апгрейдера появятся здесь.</div>`;
+    return;
+  }
+  root.innerHTML=`<div class="inventory-summary"><span>Подарков: <strong>${count}</strong> · На сервере: <strong>${serverCount}</strong> · Общая стоимость: <strong>${fmtStars(total)} ★</strong></span><button type="button" data-inventory-sell-all ${serverCount?"":"disabled"}>Продать всё · ${fmtStars(serverValue)} ★</button></div>
+    <div class="profile-inventory-grid">${items.map(gift=>{
+      const amount=inventoryQty(gift.slug),remoteAmount=serverInventoryCount(gift.slug),localOnly=Math.max(0,amount-remoteAmount);
+      return `<article class="profile-gift-card">${giftArtHTML(gift.slug,"case")}<div class="profile-gift-copy"><strong>${escHTML(gift.name)} <span style="color:#9db0d2">×${amount}</span></strong><small>${fmtStars(gift.price)} ★ за предмет</small><em>${localOnly?"Часть предметов сохранена локально":"На сервере: "+remoteAmount+" шт."}</em></div><div class="inventory-actions"><button class="inventory-use" type="button" data-inventory-use="${gift.slug}" ${remoteAmount?"":"disabled"}>${remoteAmount?"В ставку":"Нет на сервере"}</button><button class="inventory-sell" type="button" data-inventory-sell="${gift.slug}" ${remoteAmount?"":"disabled"}>Продать 1</button></div></article>`;
+    }).join("")}</div>`;
   bindGiftImages(root);
 }
-document.getElementById("profileInventory").addEventListener("click",event=>{
-  const button=event.target.closest("button");if(!button)return;
-  if(button.dataset.inventoryUse){openUpgradeWithStake(button.dataset.inventoryUse);return}
+document.getElementById("profileInventory").addEventListener("click",async event=>{
+  const button=event.target.closest("button");
+  if(!button)return;
+  if(button.dataset.inventoryUse){
+    if(!findServerInventoryItem(button.dataset.inventoryUse)){showGiftToast("Подарок не найден в серверном инвентаре.");return}
+    openUpgradeWithStake(button.dataset.inventoryUse);
+    return;
+  }
   if(button.dataset.inventorySell){
-    const gift=UPG_GIFT_MAP.get(button.dataset.inventorySell);if(!gift||!removeGiftInventory(gift.slug,1))return;
-    if(upgradeGame.stakeGift?.slug===gift.slug&&!inventoryQty(gift.slug))upgradeGame.stakeGift=null;
-    balance=round2(balance+gift.price);updateBalance();renderProfileInventory();showGiftToast(gift.name+" продан за "+fmtStars(gift.price)+" ★");return;
+    const slug=canonicalGiftId(button.dataset.inventorySell),item=findServerInventoryItem(slug);
+    if(!item){showGiftToast("Подарок не найден в серверном инвентаре.");return}
+    try{
+      const json=await apiPost('/inventory/sell',{itemId:item.id});
+      if(!json.ok)throw new Error(json.error||'Не удалось продать подарок');
+      if(Number.isFinite(Number(json.bal)))balance=Number(json.bal);
+      removeGiftInventory(slug,1,false);
+      if(upgradeGame.stakeGift?.slug===slug&&!inventoryQty(slug))upgradeGame.stakeGift=null;
+      updateBalance();
+      await refreshServerInventory();
+      renderProfileInventory();
+      const gift=UPG_GIFT_MAP.get(slug);
+      showGiftToast((gift?gift.name:"Подарок")+" продан за "+fmtStars(gift?gift.price:0)+" ★");
+    }catch(error){showGiftToast(error.message||"Ошибка продажи подарка")}
+    return;
   }
   if(button.hasAttribute("data-inventory-sell-all")){
-    const value=totalInventoryValue();if(!value)return;if(!confirm("Продать все подарки за "+fmtStars(value)+" ★?"))return;
-    giftInventory=Object.create(null);saveUnifiedInventory();upgradeGame.stakeGift=null;balance=round2(balance+value);updateBalance();renderProfileInventory();showGiftToast("Получено "+fmtStars(value)+" ★");
+    const items=serverInventoryItems.slice().filter(item=>getServerGiftSlug(item));
+    if(!items.length){showGiftToast("На сервере нет подарков для продажи.");return}
+    const value=items.reduce((sum,item)=>{
+      const gift=UPG_GIFT_MAP.get(getServerGiftSlug(item));
+      return sum+(Number(item.price)||(gift?gift.price:0));
+    },0);
+    if(!confirm("Продать все подарки с сервера за "+fmtStars(value)+" ★?"))return;
+    let sold=0;
+    for(const item of items){
+      const slug=getServerGiftSlug(item);
+      try{
+        const json=await apiPost('/inventory/sell',{itemId:item.id});
+        if(!json.ok)throw new Error(json.error||"Не удалось продать подарок");
+        if(Number.isFinite(Number(json.bal)))balance=Number(json.bal);
+        removeGiftInventory(slug,1,false);
+        sold++;
+        updateBalance();
+      }catch(error){showGiftToast("Продано: "+sold+". "+(error.message||"Ошибка"));break}
+    }
+    await refreshServerInventory();
+    renderProfileInventory();
+    if(sold===items.length)showGiftToast("Все подарки проданы. Получено "+fmtStars(value)+" ★");
   }
 });
 
 /* Кейсы */
 let caseUI={selectedCase:null,filter:"all",query:"",sort:"recommended",count:1,busy:false,pending:null,lastResult:null};
-function casePrizeName(id){if(CASE_STAR_REWARDS[id])return CASE_STAR_REWARDS[id].name;const gift=UPG_GIFT_MAP.get(canonicalGiftId(id));return gift?gift.name:"Подарок"}
-function casePrizeValue(id){if(CASE_STAR_REWARDS[id])return"+"+CASE_STAR_REWARDS[id].amount+" ★";const gift=UPG_GIFT_MAP.get(canonicalGiftId(id));return gift?fmtStars(gift.price)+" ★":""}
-function caseTypeLabel(data){if(data.categories.includes("stars"))return"Звёзды";if(data.categories.includes("standard")&&data.categories.includes("nft"))return"Подарки + NFT";if(data.categories.includes("standard"))return"Подарки";return"NFT"}
+function casePrizeName(id){
+  if(CASE_STAR_REWARDS[id])return CASE_STAR_REWARDS[id].name;
+  const gift=UPG_GIFT_MAP.get(canonicalGiftId(id));
+  return gift?gift.name:"Подарок";
+}
+function casePrizeValue(id){
+  if(CASE_STAR_REWARDS[id])return"+"+CASE_STAR_REWARDS[id].amount+" ★";
+  const gift=UPG_GIFT_MAP.get(canonicalGiftId(id));
+  return gift?fmtStars(gift.price)+" ★":"";
+}
+function caseTypeLabel(data){
+  if(data.categories.includes("stars"))return"Звёзды";
+  if(data.categories.includes("standard")&&data.categories.includes("nft"))return"Подарки + NFT";
+  if(data.categories.includes("standard"))return"Подарки";
+  return"NFT";
+}
 function renderCaseArt(data,detail=false){
-  const cover=(data.cover||data.drops.slice(0,4).map(x=>x.id)).slice(0,4),index=String(CASES.indexOf(data)+1).padStart(2,"0");
+  const cover=(data.cover||data.drops.slice(0,4).map(item=>item.id)).slice(0,4);
+  const index=String(CASES.indexOf(data)+1).padStart(2,"0");
   return `<div class="case-cover theme-${escHTML(data.theme)}${detail?" case-detail-cover":""}"><span class="case-cover-label">★ КОЛЛЕКЦИЯ</span><span class="case-cover-num">№ ${index}</span>${cover.map((id,i)=>`<div class="case-object p${i}">${giftArtHTML(id,"case",true)}</div>`).join("")}</div>`;
 }
-function visibleCases(){let list=CASES.slice();if(caseUI.sort==="price-up")list.sort((a,b)=>a.cost-b.cost);if(caseUI.sort==="price-down")list.sort((a,b)=>b.cost-a.cost);return list}
+function visibleCases(){
+  const list=CASES.slice();
+  if(caseUI.sort==="price-up")list.sort((a,b)=>a.cost-b.cost);
+  if(caseUI.sort==="price-down")list.sort((a,b)=>b.cost-a.cost);
+  return list;
+}
 function renderCaseCard(data){
   const search=(data.title+" "+data.description+" "+caseTypeLabel(data)).toLowerCase();
   return `<button class="case-card" type="button" data-case-action="select" data-case-id="${escHTML(data.id)}" data-categories="${escHTML(data.categories.join(" "))}" data-search="${escHTML(search)}">${renderCaseArt(data)}<div class="case-card-body"><div class="case-title-line"><h3>${escHTML(data.title)}</h3><span class="case-type">${escHTML(caseTypeLabel(data))}</span></div><p class="case-description">${escHTML(data.description)}</p><div class="case-card-footer"><span class="case-price">${fmtStars(data.cost)} ★</span><span class="case-open-label">Открыть →</span></div></div></button>`;
 }
 function renderCaseCatalog(){
-  const starCase=CASES.find(c=>c.id==="star");
+  const starCase=CASES.find(item=>item.id==="star");
   return `<div class="cases-ui"><section class="cases-intro"><div class="cases-intro-copy"><span class="cases-eyebrow">ПОДАРКИ • NFT • ЗВЁЗДЫ</span><h1>Открывай подарки.<br><span>Лови свой момент.</span></h1><p>Выбирай кейс и заранее смотри список возможных подарков.</p><button class="cases-intro-action" type="button" data-case-action="select" data-case-id="${starCase.id}">Звёздный шанс · ${fmtStars(starCase.cost)} ★</button></div><div class="cases-intro-art">${giftArtHTML("star_50","case",true)}${giftArtHTML("snowglobe","case",true)}${giftArtHTML("jellybunny","case",true)}</div></section>
     <section class="cases-section"><div class="cases-section-head"><div><h2>Выбери кейс</h2><p>Стандартные подарки Telegram и коллекционные NFT.</p></div><span class="cases-count" id="caseCount">${CASES.length} кейсов</span></div>
     <div class="cases-toolbar"><div class="cases-search-sort"><label class="cases-search-wrap"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input class="cases-search" id="caseSearch" type="search" placeholder="Найти кейс..." value="${escHTML(caseUI.query)}"></label>
@@ -1019,182 +1412,512 @@ function renderCaseCatalog(){
     <div class="case-grid" id="caseGrid">${visibleCases().map(renderCaseCard).join("")}</div><div class="case-empty" id="caseEmpty" hidden><h3>Кейсы не найдены</h3><p>Измени запрос или выбери другой фильтр.</p></div></section></div>`;
 }
 function renderCaseStaticReel(data){
-  const ids=(data.cover||[]).slice(0,5);while(ids.length<5)ids.push(data.drops[ids.length%data.drops.length].id);
-  return `<div class="case-static-reel">${ids.map((id,i)=>`<div class="case-static-item${i===2?" featured":""}" title="${escHTML(casePrizeName(id))}">${giftArtHTML(id,"case",true)}</div>`).join("")}</div>`;
+  const ids=(data.cover||[]).slice(0,5);
+  while(ids.length<5)ids.push(data.drops[ids.length%data.drops.length].id);
+  return `<div class="case-static-reel">${ids.map((id,index)=>`<div class="case-static-item${index===2?" featured":""}" title="${escHTML(casePrizeName(id))}">${giftArtHTML(id,"case",true)}</div>`).join("")}</div>`;
 }
 function caseRandomInt(max){
-  if(window.crypto?.getRandomValues&&max>0){const limit=Math.floor(4294967296/max)*max,array=new Uint32Array(1);let value;do{window.crypto.getRandomValues(array);value=array[0]}while(value>=limit);return value%max}
+  if(window.crypto?.getRandomValues&&max>0){
+    const limit=Math.floor(4294967296/max)*max,array=new Uint32Array(1);
+    let value;do{window.crypto.getRandomValues(array);value=array[0]}while(value>=limit);
+    return value%max;
+  }
   return Math.floor(Math.random()*max);
 }
-function drawCase(data){const total=data.drops.reduce((sum,item)=>sum+item.weight,0);let roll=caseRandomInt(total);for(const item of data.drops){roll-=item.weight;if(roll<0)return item.id}return data.drops[data.drops.length-1].id}
+function drawCase(data){
+  const total=data.drops.reduce((sum,item)=>sum+item.weight,0);
+  let roll=caseRandomInt(total);
+  for(const item of data.drops){roll-=item.weight;if(roll<0)return item.id}
+  return data.drops[data.drops.length-1].id;
+}
 function renderCaseRoll(data,results){
   const winnerIndex=22;
-  return `<div class="case-roll-list">${results.map((winner,row)=>{const ids=[];for(let i=0;i<winnerIndex;i++)ids.push(drawCase(data));ids.push(winner);for(let i=0;i<5;i++)ids.push(drawCase(data));return `<div class="case-roll-row"><div class="case-roll-label">Открытие ${row+1}<small>подарки</small></div><div class="case-roll-viewport"><div class="case-roll-track" data-case-track="${row}">${ids.map((id,index)=>`<div class="case-roll-tile${index===winnerIndex?" winner":""}"${index===winnerIndex?' data-case-winner="1"':""}>${giftArtHTML(id,"case",true)}</div>`).join("")}</div><div class="case-roll-marker"></div></div></div>`}).join("")}</div>`;
+  return `<div class="case-roll-list">${results.map((winner,row)=>{
+    const ids=[];
+    for(let index=0;index<winnerIndex;index++)ids.push(drawCase(data));
+    ids.push(winner);
+    for(let index=0;index<5;index++)ids.push(drawCase(data));
+    return `<div class="case-roll-row"><div class="case-roll-label">Открытие ${row+1}<small>подарки</small></div><div class="case-roll-viewport"><div class="case-roll-track" data-case-track="${row}">${ids.map((id,index)=>`<div class="case-roll-tile${index===winnerIndex?" winner":""}"${index===winnerIndex?' data-case-winner="1"':""}>${giftArtHTML(id,"case",true)}</div>`).join("")}</div><div class="case-roll-marker"></div></div></div>`;
+  }).join("")}</div>`;
 }
 function renderCaseDropCard(drop){return `<article class="case-prize-card"><div class="case-prize-image">${giftArtHTML(drop.id,"case",true)}</div><div class="case-prize-name">${escHTML(casePrizeName(drop.id))}</div><span class="case-prize-value">${casePrizeValue(drop.id)}</span></article>`}
 function renderCaseResultCard(id){return `<div class="case-result-card">${giftArtHTML(id,"case")}<div class="case-result-copy"><strong>${escHTML(casePrizeName(id))}</strong><span>${casePrizeValue(id)}</span></div></div>`}
 function renderCaseDetail(data){
-  const total=data.cost*caseUI.count,enough=balance>=total,pending=caseUI.busy&&caseUI.pending?.caseId===data.id,last=caseUI.lastResult&&caseUI.lastResult.caseId===data.id;
-  const reel=pending?renderCaseRoll(data,caseUI.pending.results):renderCaseStaticReel(data);
-  const result=last?`<div class="case-result"><div class="case-result-head"><strong>Выпавшие подарки</strong><span>${caseUI.lastResult.starsWon>0?"Начислено +"+fmtStars(caseUI.lastResult.starsWon)+" ★":"Добавлены в инвентарь"}</span></div><div class="case-result-grid">${caseUI.lastResult.results.map(renderCaseResultCard).join("")}</div></div>`:"";
+  const total=data.cost*caseUI.count,enough=balance>=total;
+  const pending=caseUI.busy&&caseUI.pending?.caseId===data.id;
+  const last=caseUI.lastResult&&caseUI.lastResult.caseId===data.id;
+  const pendingResults=caseUI.pending?.results||[];
+  const reel=pending?(pendingResults.length?renderCaseRoll(data,pendingResults):renderCaseStaticReel(data)):renderCaseStaticReel(data);
+  const resultLabel=caseUI.lastResult?.error
+    ?"Открыто "+caseUI.lastResult.results.length+" из "+caseUI.lastResult.requested+"; остальное не списано"
+    :(caseUI.lastResult?.starsWon>0?"Начислено +"+fmtStars(caseUI.lastResult.starsWon)+" ★":"Добавлены в инвентарь");
+  const result=last?`<div class="case-result"><div class="case-result-head"><strong>Выпавшие подарки</strong><span>${resultLabel}</span></div><div class="case-result-grid">${caseUI.lastResult.results.map(renderCaseResultCard).join("")}</div></div>`:"";
   const openText=caseUI.busy?"Открываем...":!enough?"Не хватает звёзд":"Открыть за "+fmtStars(total)+" ★";
+  const reelTitle=pending?(pendingResults.length?"Открытие кейса":"Проверяем сервер..."):"Лента подарков";
+  const reelHint=pending?(pendingResults.length?"Смотри, что выпало":"Запрашиваем результат"):"Предпросмотр подарков";
   return `<div class="case-detail"><button class="case-back" type="button" data-case-action="back">← Все кейсы</button><section class="case-opening-card">
     <div class="case-detail-head">${renderCaseArt(data,true)}<div class="case-detail-copy"><span class="cases-eyebrow case-eyebrow">${escHTML(caseTypeLabel(data))}</span><h1>${escHTML(data.title)}</h1><p>${escHTML(data.description)}</p></div><span class="case-price-badge">${fmtStars(data.cost)} ★</span></div>
-    <div class="case-reel-heading"><strong>${pending?"Открытие кейса":"Лента подарков"}</strong><span>${pending?"Смотри, что выпало":"Предпросмотр подарков"}</span></div>${reel}
-    <div class="case-controls"><button class="case-open-button" type="button" data-case-action="open" ${caseUI.busy||!enough?"disabled":""}>${escHTML(openText)}</button><div><p class="case-quantity-title">Количество открытий</p><div class="case-quantity-row">${[1,2,3,4,5].map(n=>`<button class="case-quantity${caseUI.count===n?" active":""}" type="button" data-case-action="quantity" data-count="${n}" ${caseUI.busy?"disabled":""}>×${n}</button>`).join("")}</div></div></div>
+    <div class="case-reel-heading"><strong>${reelTitle}</strong><span>${reelHint}</span></div>${reel}
+    <div class="case-controls"><button class="case-open-button" type="button" data-case-action="open" ${caseUI.busy||!enough?"disabled":""}>${escHTML(openText)}</button><div><p class="case-quantity-title">Количество открытий</p><div class="case-quantity-row">${[1,2,3,4,5].map(number=>`<button class="case-quantity${caseUI.count===number?" active":""}" type="button" data-case-action="quantity" data-count="${number}" ${caseUI.busy?"disabled":""}>×${number}</button>`).join("")}</div></div></div>
     <div class="case-total-line"><span>Спишется с баланса</span><strong>${fmtStars(total)} ★</strong></div>${result}</section>
     <section class="case-prizes-panel"><div class="case-prizes-head"><div><h2>Что может выпасть</h2><p>Подарки из выбранного кейса и их фиксированная стоимость.</p></div><span class="case-panel-chip">${data.drops.length} ПРЕДМ.</span></div><div class="case-prize-grid">${data.drops.map(renderCaseDropCard).join("")}</div></section></div>`;
 }
 function renderCasesPage(){
-  const root=document.getElementById("casesScreen");if(!root)return;
-  const selected=CASES.find(c=>c.id===caseUI.selectedCase);root.innerHTML=selected?renderCaseDetail(selected):renderCaseCatalog();bindGiftImages(root);if(!selected)applyCaseFilters();
+  const root=document.getElementById("casesScreen");
+  if(!root)return;
+  const selected=CASES.find(item=>item.id===caseUI.selectedCase);
+  root.innerHTML=selected?renderCaseDetail(selected):renderCaseCatalog();
+  bindGiftImages(root);
+  if(!selected)applyCaseFilters();
 }
 function applyCaseFilters(){
-  const root=document.getElementById("casesScreen"),cards=root?.querySelectorAll(".case-card");if(!cards)return;
-  const query=String(caseUI.query||"").trim().toLowerCase();let visible=0;
-  cards.forEach(card=>{const cats=(card.dataset.categories||"").split(/\s+/),show=(!query||(card.dataset.search||"").includes(query))&&(caseUI.filter==="all"||cats.includes(caseUI.filter));card.hidden=!show;if(show)visible++});
-  const count=document.getElementById("caseCount");if(count)count.textContent=visible+" "+(visible===1?"кейс":"кейсов");
-  const empty=document.getElementById("caseEmpty");if(empty)empty.hidden=visible!==0;
+  const root=document.getElementById("casesScreen"),cards=root?.querySelectorAll(".case-card");
+  if(!cards)return;
+  const query=String(caseUI.query||"").trim().toLowerCase();
+  let visible=0;
+  cards.forEach(card=>{
+    const categories=(card.dataset.categories||"").split(/\s+/);
+    const show=(!query||(card.dataset.search||"").includes(query))&&(caseUI.filter==="all"||categories.includes(caseUI.filter));
+    card.hidden=!show;
+    if(show)visible++;
+  });
+  const count=document.getElementById("caseCount");
+  if(count)count.textContent=visible+" "+(visible===1?"кейс":"кейсов");
+  const empty=document.getElementById("caseEmpty");
+  if(empty)empty.hidden=visible!==0;
 }
 function animateCaseRoll(){
-  const rows=Array.from(document.querySelectorAll("#casesScreen .case-roll-row")),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,duration=reduced?600:4200,shell=document.querySelector("#casesScreen .case-opening-card");
+  const rows=Array.from(document.querySelectorAll("#casesScreen .case-roll-row"));
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const duration=reduced?600:4200;
+  const shell=document.querySelector("#casesScreen .case-opening-card");
   if(shell)shell.classList.add("case-rolling");
   rows.forEach((row,index)=>{
-    const track=row.querySelector(".case-roll-track"),viewport=row.querySelector(".case-roll-viewport"),winner=row.querySelector('[data-case-winner="1"]');
+    const track=row.querySelector(".case-roll-track");
+    const viewport=row.querySelector(".case-roll-viewport");
+    const winner=row.querySelector('[data-case-winner="1"]');
     if(!track||!viewport||!winner)return;
-    viewport.classList.add("case-roll-active");track.style.transition="none";track.style.transform="translateY(-50%) translateX(0px)";void track.offsetWidth;
+    viewport.classList.add("case-roll-active");
+    track.style.transition="none";
+    track.style.transform="translateY(-50%) translateX(0px)";
+    void track.offsetWidth;
     const target=winner.offsetLeft+winner.offsetWidth/2-viewport.clientWidth/2;
     requestAnimationFrame(()=>setTimeout(()=>{
-      track.style.transition="transform "+duration+"ms cubic-bezier(.08,.82,.08,1)";track.style.transform="translateY(-50%) translateX("+(-target)+"px)";
+      track.style.transition="transform "+duration+"ms cubic-bezier(.08,.82,.08,1)";
+      track.style.transform="translateY(-50%) translateX("+(-target)+"px)";
       setTimeout(()=>{winner.classList.add("case-winner-reveal");viewport.classList.remove("case-roll-active")},duration+40);
     },40+index*80));
   });
-  setTimeout(()=>{if(shell)shell.classList.remove("case-rolling")},duration+700);return duration;
+  setTimeout(()=>{if(shell)shell.classList.remove("case-rolling")},duration+700);
+  return duration;
 }
-function openCasesTab(){if(!caseUI.busy)caseUI.selectedCase=null;showTab("casesScreen",document.getElementById("navCases"));renderCasesPage();window.scrollTo({top:0,behavior:"smooth"})}
-function openCaseRound(){
-  const data=CASES.find(c=>c.id===caseUI.selectedCase);if(!data||caseUI.busy)return;
-  const total=data.cost*caseUI.count;if(balance<total){showGiftToast("Не хватает звёзд для открытия.");return}
-  const results=Array.from({length:caseUI.count},()=>drawCase(data));
-  caseUI.busy=true;caseUI.lastResult=null;caseUI.pending={caseId:data.id,results,count:caseUI.count,cost:total};
-  let starsWon=0;balance=round2(balance-total);
-  results.forEach(id=>{const reward=CASE_STAR_REWARDS[id];if(reward)starsWon+=reward.amount;else addGiftInventory(id,1,false)});
-  if(starsWon)balance=round2(balance+starsWon);
-  saveUnifiedInventory();updateBalance();renderCasesPage();const duration=animateCaseRoll();
-  setTimeout(()=>{caseUI.busy=false;caseUI.pending=null;caseUI.lastResult={caseId:data.id,results,starsWon};if(!document.getElementById("casesScreen").classList.contains("hidden"))renderCasesPage();if(starsWon)showGiftToast("Звёзды начислены. Подарки добавлены в инвентарь.");else showGiftToast("Подарки добавлены в инвентарь профиля.")},duration+650+Math.max(0,caseUI.count-1)*80);
+function openCasesTab(){
+  if(!caseUI.busy)caseUI.selectedCase=null;
+  showTab("casesScreen",document.getElementById("navCases"));
+  renderCasesPage();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+async function openCaseRound(){
+  const data=CASES.find(item=>item.id===caseUI.selectedCase);
+  if(!data||caseUI.busy)return;
+  const total=data.cost*caseUI.count;
+  if(balance<total){showGiftToast("Не хватает звёзд для открытия.");return}
+  if(!tg?.initData){showGiftToast("Открой приложение в Telegram.");return}
+
+  const requested=caseUI.count;
+  caseUI.busy=true;
+  caseUI.lastResult=null;
+  caseUI.pending={caseId:data.id,results:[],count:requested,cost:total};
+  renderCasesPage();
+
+  const results=[];
+  let starsWon=0;
+  let errorText="";
+
+  for(let index=0;index<requested;index++){
+    try{
+      const json=await apiPost('/cases/open',{caseId:data.id});
+      if(!json.ok||!json.prize)throw new Error(json.error||"Не удалось открыть кейс");
+      results.push(json.prize);
+      if(Number.isFinite(Number(json.bal)))balance=Number(json.bal);
+      const reward=CASE_STAR_REWARDS[json.prize];
+      if(reward)starsWon+=reward.amount;
+      updateBalance();
+    }catch(error){
+      errorText=error.message||"Ошибка открытия кейса";
+      break;
+    }
+  }
+
+  results.forEach(id=>{
+    if(!CASE_STAR_REWARDS[id])addGiftInventory(id,1,false);
+  });
+  saveUnifiedInventory();
+
+  if(!results.length){
+    caseUI.busy=false;
+    caseUI.pending=null;
+    renderCasesPage();
+    showGiftToast(errorText||"Не удалось открыть кейс.");
+    return;
+  }
+
+  caseUI.pending.results=results;
+  await refreshServerInventory();
+  renderCasesPage();
+  const duration=animateCaseRoll();
+
+  setTimeout(()=>{
+    caseUI.busy=false;
+    caseUI.pending=null;
+    caseUI.lastResult={caseId:data.id,results,starsWon,requested,error:errorText};
+    if(!document.getElementById("casesScreen").classList.contains("hidden"))renderCasesPage();
+    if(errorText)showGiftToast("Открыто "+results.length+" из "+requested+". "+errorText);
+    else if(starsWon)showGiftToast("Звёзды начислены. Подарки добавлены в инвентарь.");
+    else showGiftToast("Подарки добавлены в инвентарь профиля.");
+  },duration+650+Math.max(0,results.length-1)*80);
 }
 document.getElementById("casesScreen").addEventListener("click",event=>{
-  const button=event.target.closest("[data-case-action],[data-case-filter]");if(!button)return;
-  if(button.dataset.caseFilter){caseUI.filter=button.dataset.caseFilter;document.querySelectorAll(".cases-filter").forEach(b=>b.classList.toggle("active",b.dataset.caseFilter===caseUI.filter));applyCaseFilters();return}
+  const button=event.target.closest("[data-case-action],[data-case-filter]");
+  if(!button)return;
+  if(button.dataset.caseFilter){
+    caseUI.filter=button.dataset.caseFilter;
+    document.querySelectorAll(".cases-filter").forEach(item=>item.classList.toggle("active",item.dataset.caseFilter===caseUI.filter));
+    applyCaseFilters();
+    return;
+  }
   const action=button.dataset.caseAction;
-  if(action==="select"){if(caseUI.busy){showGiftToast("Дождись окончания текущего открытия.");return}caseUI.selectedCase=button.dataset.caseId;caseUI.count=1;caseUI.lastResult=null;renderCasesPage();window.scrollTo({top:0,behavior:"smooth"});return}
-  if(action==="back"){if(caseUI.busy)return;caseUI.selectedCase=null;caseUI.count=1;renderCasesPage();window.scrollTo({top:0,behavior:"smooth"});return}
-  if(action==="quantity"){if(caseUI.busy)return;caseUI.count=clampValue(Number(button.dataset.count)||1,1,5);renderCasesPage();return}
+  if(action==="select"){
+    if(caseUI.busy){showGiftToast("Дождись окончания текущего открытия.");return}
+    caseUI.selectedCase=button.dataset.caseId;caseUI.count=1;caseUI.lastResult=null;
+    renderCasesPage();window.scrollTo({top:0,behavior:"smooth"});return;
+  }
+  if(action==="back"){
+    if(caseUI.busy)return;
+    caseUI.selectedCase=null;caseUI.count=1;renderCasesPage();window.scrollTo({top:0,behavior:"smooth"});return;
+  }
+  if(action==="quantity"){
+    if(caseUI.busy)return;
+    caseUI.count=clampValue(Number(button.dataset.count)||1,1,5);renderCasesPage();return;
+  }
   if(action==="open")openCaseRound();
 });
-document.getElementById("casesScreen").addEventListener("input",event=>{if(event.target.id==="caseSearch"){caseUI.query=event.target.value||"";applyCaseFilters()}});
-document.getElementById("casesScreen").addEventListener("change",event=>{if(event.target.id==="caseSort"){caseUI.sort=event.target.value||"recommended";renderCasesPage()}});
+document.getElementById("casesScreen").addEventListener("input",event=>{
+  if(event.target.id==="caseSearch"){caseUI.query=event.target.value||"";applyCaseFilters()}
+});
+document.getElementById("casesScreen").addEventListener("change",event=>{
+  if(event.target.id==="caseSort"){caseUI.sort=event.target.value||"recommended";renderCasesPage()}
+});
 
 /* Апгрейдер */
-function loadUpgradePrefs(){const saved=parseLocalJSON(UPGRADE_PREFS_KEY,{});return{target:null,stakeGift:null,amount:0,multiplier:2,rotation:0,spinning:false,fast:saved.fast===true,sound:saved.sound!==false,sheetMode:"",sort:"asc",filter:"all"}}
+function loadUpgradePrefs(){
+  const saved=parseLocalJSON(UPGRADE_PREFS_KEY,{});
+  return{target:null,stakeGift:null,amount:0,multiplier:2,rotation:0,spinning:false,fast:saved.fast===true,sound:saved.sound!==false,sheetMode:"",sort:"asc",filter:"all"};
+}
 let upgradeGame=loadUpgradePrefs();
 function saveUpgradePrefs(){localWrite(UPGRADE_PREFS_KEY,JSON.stringify({fast:upgradeGame.fast,sound:upgradeGame.sound}))}
 function upgradeBet(){return upgradeGame.stakeGift?upgradeGame.stakeGift.price:upgradeGame.amount}
 function upgradeChance(){return!upgradeGame.target||upgradeBet()<=0?0:upgradeBet()/upgradeGame.target.price}
 function upgradeMultiplier(){return!upgradeGame.target||upgradeBet()<=0?upgradeGame.multiplier:upgradeGame.target.price/upgradeBet()}
-function validUpgradeTarget(gift){if(!gift)return false;const bet=upgradeBet();if(!bet)return true;return gift.price>bet&&gift.price/bet<=100}
+function validUpgradeTarget(gift){
+  if(!gift)return false;
+  const bet=upgradeBet();
+  if(!bet)return true;
+  return gift.price>bet&&gift.price/bet<=100;
+}
 function canUpgradeGift(gift){return UPG_GIFTS.some(item=>item.price>gift.price&&item.price/gift.price<=100)}
 function upgradeEnoughBalance(){return upgradeGame.stakeGift?inventoryQty(upgradeGame.stakeGift.slug)>0:upgradeGame.amount<=balance}
 function canUpgradeNow(){return!upgradeGame.spinning&&upgradeBet()>=1&&validUpgradeTarget(upgradeGame.target)&&upgradeEnoughBalance()}
-function upgradeRandom(){if(window.crypto?.getRandomValues){const a=new Uint32Array(1);window.crypto.getRandomValues(a);return a[0]/4294967296}return Math.random()}
-function upgradeRound(n){return Math.round(Number(n)*100)/100}
-function parseUpgradeAmount(value){
-  const clean=String(value).replace(/\s/g,"").replace(",",".");if(!/^\d*(?:\.\d{0,2})?$/.test(clean))return null;if(clean==="."||clean==="")return 0;
-  const number=Number(clean);if(!Number.isFinite(number)||number<0||number>1000000000000)return null;return upgradeRound(number);
+function upgradeRandom(){
+  if(window.crypto?.getRandomValues){const array=new Uint32Array(1);window.crypto.getRandomValues(array);return array[0]/4294967296}
+  return Math.random();
 }
-function upgradeMaxBet(){let max=balance;if(upgradeGame.target)max=Math.min(max,upgradeRound(upgradeGame.target.price-.01));return Math.max(0,max)}
+function upgradeRound(value){return Math.round(Number(value)*100)/100}
+function parseUpgradeAmount(value){
+  const clean=String(value).replace(/\s/g,"").replace(",",".");
+  if(!/^\d*(?:\.\d{0,2})?$/.test(clean))return null;
+  if(clean==="."||clean==="")return 0;
+  const number=Number(clean);
+  if(!Number.isFinite(number)||number<0||number>1000000000000)return null;
+  return upgradeRound(number);
+}
+function upgradeMaxBet(){
+  let max=balance;
+  if(upgradeGame.target)max=Math.min(max,upgradeRound(upgradeGame.target.price-.01));
+  return Math.max(0,max);
+}
 function renderUpgradeStake(){
-  const body=document.getElementById("uStakeBody"),key=upgradeGame.stakeGift?upgradeGame.stakeGift.slug:"stars-"+upgradeGame.amount;if(body.dataset.key===key)return;body.dataset.key=key;
-  if(upgradeGame.stakeGift){const gift=upgradeGame.stakeGift;body.innerHTML=`${giftArtHTML(gift.slug,"upgrade")}<div class="u-slot-text"><b>${escHTML(gift.name)}</b><small><span class="star">${fmtStars(gift.price)} ★</span></small></div>`}
-  else if(upgradeGame.amount>0)body.innerHTML=`<div class="u-slot-plus"><span class="star">★</span></div><div class="u-slot-text"><b>${fmtStars(upgradeGame.amount)}</b><small>Звёзд с баланса</small></div>`;
-  else body.innerHTML=`<div class="u-slot-plus">+</div><div class="u-slot-text"><b>Выбрать</b><small>Подарок или ★</small></div>`;
+  const body=document.getElementById("uStakeBody");
+  const key=upgradeGame.stakeGift?upgradeGame.stakeGift.slug:"stars-"+upgradeGame.amount;
+  if(body.dataset.key===key)return;
+  body.dataset.key=key;
+  if(upgradeGame.stakeGift){
+    const gift=upgradeGame.stakeGift;
+    body.innerHTML=`${giftArtHTML(gift.slug,"upgrade")}<div class="u-slot-text"><b>${escHTML(gift.name)}</b><small><span class="star">${fmtStars(gift.price)} ★</span></small></div>`;
+  }else if(upgradeGame.amount>0){
+    body.innerHTML=`<div class="u-slot-plus"><span class="star">★</span></div><div class="u-slot-text"><b>${fmtStars(upgradeGame.amount)}</b><small>Звёзд с баланса</small></div>`;
+  }else{
+    body.innerHTML=`<div class="u-slot-plus">+</div><div class="u-slot-text"><b>Выбрать</b><small>Подарок или ★</small></div>`;
+  }
 }
 function renderUpgradeTarget(){
-  const body=document.getElementById("uTargetBody"),center=document.getElementById("uCenterButton"),key=upgradeGame.target?.slug||"empty";if(body.dataset.key===key)return;body.dataset.key=key;
-  if(upgradeGame.target){const gift=upgradeGame.target;body.innerHTML=`${giftArtHTML(gift.slug,"upgrade")}<div class="u-slot-text"><b>${escHTML(gift.name)}</b><small><span class="star">${fmtStars(gift.price)} ★</span></small></div>`;center.innerHTML=`${giftArtHTML(gift.slug,"upgrade")}<div class="u-center-name">${escHTML(gift.name)}</div><div class="u-center-price">${fmtStars(gift.price)} ★</div>`}
-  else{body.innerHTML=`<div class="u-slot-plus">+</div><div class="u-slot-text"><b>Выбрать</b><small>${UPG_GIFTS.length} подарков</small></div>`;center.innerHTML=`<div class="u-center-plus">+</div><div class="u-center-title">Выбрать подарок</div><div class="u-center-sub">${UPG_GIFTS.length} подарков в каталоге</div>`}
+  const body=document.getElementById("uTargetBody"),center=document.getElementById("uCenterButton");
+  const key=upgradeGame.target?.slug||"empty";
+  if(body.dataset.key===key&&center.dataset.key===key)return;
+  body.dataset.key=key;center.dataset.key=key;center.classList.remove("streak-mode");
+  if(upgradeGame.target){
+    const gift=upgradeGame.target;
+    body.innerHTML=`${giftArtHTML(gift.slug,"upgrade")}<div class="u-slot-text"><b>${escHTML(gift.name)}</b><small><span class="star">${fmtStars(gift.price)} ★</span></small></div>`;
+    center.innerHTML=`${giftArtHTML(gift.slug,"upgrade")}<div class="u-center-name">${escHTML(gift.name)}</div><div class="u-center-price">${fmtStars(gift.price)} ★</div>`;
+  }else{
+    body.innerHTML=`<div class="u-slot-plus">+</div><div class="u-slot-text"><b>Выбрать</b><small>${UPG_GIFTS.length} подарков</small></div>`;
+    center.innerHTML=`<div class="u-center-plus">+</div><div class="u-center-title">Выбрать подарок</div><div class="u-center-sub">${UPG_GIFTS.length} подарков в каталоге</div>`;
+  }
+}
+function wrapDegrees(value){return((Number(value)%360)+360)%360}
+function makeUpgradeWheelGeometry(chancePercent,bonusPercent=2){
+  const chance=clampValue(Number(chancePercent)||0,0,100);
+  const bonus=Math.min(Math.max(0,Number(bonusPercent)||0),Math.max(0,100-chance));
+  const greenDegrees=chance*3.6;
+  const bonusDegrees=bonus*3.6;
+  const bonusStart=wrapDegrees(180-bonusDegrees/2);
+  const greenStart=wrapDegrees(bonusStart-greenDegrees);
+  const lossStart=wrapDegrees(bonusStart+bonusDegrees);
+  const lossDegrees=Math.max(0,360-greenDegrees-bonusDegrees);
+  return{greenStart,greenDegrees,bonusStart,bonusDegrees,lossStart,lossDegrees,stopAngle:180};
+}
+function upgradeWheelGradient(wheel){
+  if(!wheel)return"#35425e";
+  const arcs=[
+    {start:wrapDegrees((Number(wheel.greenStart)||0)-180),span:Math.max(0,Number(wheel.greenDegrees)||0),color:"#568bff"},
+    {start:wrapDegrees((Number(wheel.bonusStart)||0)-180),span:Math.max(0,Number(wheel.bonusDegrees)||0),color:"#48d7ff"}
+  ].filter(arc=>arc.span>0);
+  const points=[0,360];
+  arcs.forEach(arc=>{
+    const start=wrapDegrees(arc.start);
+    const end=start+Math.min(360,arc.span);
+    points.push(start);
+    if(end<360)points.push(end);
+    else if(end>360){points.push(360);points.push(end-360);points.push(0)}
+    else points.push(360);
+  });
+  const sorted=[...new Set(points.map(value=>Math.round(value*1000)/1000))].sort((a,b)=>a-b);
+  const segments=[];
+  for(let index=0;index<sorted.length-1;index++){
+    const start=sorted[index],end=sorted[index+1];
+    if(end-start<.0005)continue;
+    const middle=(start+end)/2;
+    let color="#35425e";
+    const bonus=arcs.find(arc=>arc.color==="#48d7ff"&&wrapDegrees(middle-arc.start)<arc.span);
+    const green=arcs.find(arc=>arc.color==="#568bff"&&wrapDegrees(middle-arc.start)<arc.span);
+    if(bonus)color=bonus.color;
+    else if(green)color=green.color;
+    const previous=segments[segments.length-1];
+    if(previous&&previous.color===color&&Math.abs(previous.end-start)<.002)previous.end=end;
+    else segments.push({start,end,color});
+  }
+  if(!segments.length)return"#35425e";
+  return"conic-gradient(from 180deg,"+segments.map(segment=>`${segment.color} ${segment.start}deg ${segment.end}deg`).join(",")+")";
+}
+function setUpgradeWheelGeometry(wheel){
+  const ring=document.getElementById("uRing");
+  if(ring)ring.style.background=upgradeWheelGradient(wheel);
+}
+function angleForWheelSector(wheel,won){
+  const start=won?Number(wheel?.greenStart):Number(wheel?.lossStart);
+  const span=won?Number(wheel?.greenDegrees):Number(wheel?.lossDegrees);
+  if(!Number.isFinite(start)||!Number.isFinite(span)||span<=0)return won?0:180;
+  return wrapDegrees(start+span/2-180);
 }
 function updateUpgradeUI(){
-  const screen=document.getElementById("upgradeScreen");if(!screen)return;
-  const bet=upgradeBet(),valid=validUpgradeTarget(upgradeGame.target),percent=valid&&bet>=1?upgradeChance()*100:0,multValue=upgradeMultiplier();
-  document.getElementById("uChance").textContent=fmtStars(percent)+"%";document.getElementById("uMultiplier").textContent="×"+fmtStars(multValue);document.getElementById("uMultValue").textContent="×"+fmtStars(multValue);document.getElementById("uChance").style.color=percent>0?"#b6a5ff":"#8fa4cc";
-  document.getElementById("uRing").style.background=percent>0?`conic-gradient(from 180deg,#488eff 0%,#9b5fff ${percent}%,#35425e ${percent}%,#35425e 100%)`:"#35425e";
-  const slider=clampValue(Math.round(Math.log(Math.max(multValue,1.01)/1.01)/Math.log(100/1.01)*1000),0,1000),range=document.getElementById("uRange");range.value=slider;range.style.background=`linear-gradient(90deg,#527fff 0%,#9b65ff ${slider/10}%,#334362 ${slider/10}%,#334362 100%)`;
-  document.querySelectorAll("#uMultButtons [data-u-mult]").forEach(button=>{button.classList.toggle("active",Math.abs(Number(button.dataset.uMult)-multValue)<.01);button.disabled=upgradeGame.spinning});
-  document.querySelectorAll("#uQuickAmounts [data-u-amount]").forEach(button=>{button.classList.toggle("active",!upgradeGame.stakeGift&&Number(button.dataset.uAmount)===upgradeGame.amount);button.disabled=upgradeGame.spinning});
-  document.getElementById("uFast").classList.toggle("active",upgradeGame.fast);document.getElementById("uFast").setAttribute("aria-pressed",String(upgradeGame.fast));document.getElementById("uSound").textContent=upgradeGame.sound?"Звук: вкл.":"Звук: выкл.";document.getElementById("uUpgrade").disabled=!canUpgradeNow();document.getElementById("uUpgradeTitle").textContent=upgradeGame.spinning?"Вращение...":"Улучшить";
-  let hint;if(upgradeGame.spinning)hint="Дождитесь результата";else if(bet<1)hint="Минимальная ставка — 1 ★";else if(!upgradeGame.target)hint="Выберите желаемый подарок";else if(!upgradeEnoughBalance())hint="Недостаточно звёзд или подарков";else if(!valid)hint=upgradeGame.target.price<=bet?"Цель должна быть дороже ставки":"Максимальный множитель ×100";else hint=fmtStars(bet)+" ★ → "+fmtStars(upgradeGame.target.price)+" ★";
+  const screen=document.getElementById("upgradeScreen");
+  if(!screen)return;
+  const bet=upgradeBet(),valid=validUpgradeTarget(upgradeGame.target);
+  const percent=valid&&bet>=1?upgradeChance()*100:0;
+  const multiplier=upgradeMultiplier();
+  document.getElementById("uChance").textContent=fmtStars(percent)+"%";
+  document.getElementById("uMultiplier").textContent="×"+fmtStars(multiplier);
+  document.getElementById("uMultValue").textContent="×"+fmtStars(multiplier);
+  document.getElementById("uChance").style.color=percent>0?"#b6a5ff":"#8fa4cc";
+  const defaultWheel=makeUpgradeWheelGeometry(percent,Math.min(2,Math.max(0,100-percent)));
+  setUpgradeWheelGeometry(defaultWheel);
+  const zone=document.getElementById("uZoneLabel");
+  if(zone)zone.textContent="×2";
+  const sliderValue=clampValue(Math.round(Math.log(Math.max(multiplier,1.01)/1.01)/Math.log(100/1.01)*1000),0,1000);
+  const range=document.getElementById("uRange");
+  range.value=sliderValue;
+  range.style.background=`linear-gradient(90deg,#527fff 0%,#9b65ff ${sliderValue/10}%,#334362 ${sliderValue/10}%,#334362 100%)`;
+  document.querySelectorAll("#uMultButtons [data-u-mult]").forEach(button=>{
+    button.classList.toggle("active",Math.abs(Number(button.dataset.uMult)-multiplier)<.01);
+    button.disabled=upgradeGame.spinning;
+  });
+  document.querySelectorAll("#uQuickAmounts [data-u-amount]").forEach(button=>{
+    button.classList.toggle("active",!upgradeGame.stakeGift&&Number(button.dataset.uAmount)===upgradeGame.amount);
+    button.disabled=upgradeGame.spinning;
+  });
+  document.getElementById("uFast").classList.toggle("active",upgradeGame.fast);
+  document.getElementById("uFast").setAttribute("aria-pressed",String(upgradeGame.fast));
+  document.getElementById("uSound").textContent=upgradeGame.sound?"Звук: вкл.":"Звук: выкл.";
+  document.getElementById("uUpgrade").disabled=!canUpgradeNow();
+  document.getElementById("uUpgradeTitle").textContent=upgradeGame.spinning?"Вращение...":"Улучшить";
+  let hint;
+  if(upgradeGame.spinning)hint="Дождитесь результата";
+  else if(bet<1)hint="Минимальная ставка — 1 ★";
+  else if(!upgradeGame.target)hint="Выберите желаемый подарок";
+  else if(!upgradeEnoughBalance())hint="Недостаточно звёзд или подарков";
+  else if(!valid)hint=upgradeGame.target.price<=bet?"Цель должна быть дороже ставки":"Максимальный множитель ×100";
+  else hint=fmtStars(bet)+" ★ → "+fmtStars(upgradeGame.target.price)+" ★";
   document.getElementById("uUpgradeHint").textContent=hint;
-  ["uRange","uAmount","uClearAmount","uStakeSlot","uTargetSlot","uCenterButton","uFast","uSound","uUseInventory","uInfo"].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=upgradeGame.spinning});
-  document.getElementById("uUpgrade").disabled=!canUpgradeNow();renderUpgradeStake();renderUpgradeTarget();bindGiftImages(screen);
+  ["uRange","uAmount","uClearAmount","uStakeSlot","uTargetSlot","uCenterButton","uFast","uSound","uUseInventory","uInfo"].forEach(id=>{
+    const element=document.getElementById(id);
+    if(element)element.disabled=upgradeGame.spinning;
+  });
+  document.getElementById("uUpgrade").disabled=!canUpgradeNow();
+  renderUpgradeStake();renderUpgradeTarget();bindGiftImages(screen);
 }
-function clearUpgradeResult(){document.getElementById("uWheel").classList.remove("win","lose");document.getElementById("uStatus").textContent="Выберите ставку и желаемый подарок";document.getElementById("uStatus").style.color="#96a9cd"}
-function setUpgradeAmount(value){if(upgradeGame.spinning)return;upgradeGame.amount=round2(Math.max(0,value));upgradeGame.stakeGift=null;document.getElementById("uAmount").value=upgradeGame.amount?String(upgradeGame.amount):"";clearUpgradeResult();updateUpgradeUI()}
+function clearUpgradeResult(){
+  document.getElementById("uWheel").classList.remove("win","lose","bonus");
+  document.getElementById("uStatus").textContent="Выберите ставку и желаемый подарок";
+  document.getElementById("uStatus").style.color="#96a9cd";
+}
+function setUpgradeAmount(value){
+  if(upgradeGame.spinning)return;
+  upgradeGame.amount=round2(Math.max(0,value));
+  upgradeGame.stakeGift=null;
+  document.getElementById("uAmount").value=upgradeGame.amount?String(upgradeGame.amount):"";
+  clearUpgradeResult();updateUpgradeUI();
+}
 function chooseUpgradeMultiplier(value){
-  if(upgradeGame.spinning)return;upgradeGame.multiplier=clampValue(value,1.01,100);
-  if(upgradeGame.stakeGift){const available=UPG_GIFTS.filter(validUpgradeTarget);if(!available.length){showGiftToast("Нет подходящих подарков");return}const desired=upgradeBet()*upgradeGame.multiplier;upgradeGame.target=available.reduce((a,b)=>Math.abs(a.price-desired)<=Math.abs(b.price-desired)?a:b)}
-  else if(upgradeGame.target){upgradeGame.amount=Math.max(1,Math.ceil(upgradeGame.target.price/upgradeGame.multiplier*100-1e-8)/100);document.getElementById("uAmount").value=String(upgradeGame.amount)}
-  else if(upgradeGame.amount>=1){const available=UPG_GIFTS.filter(validUpgradeTarget);if(available.length){const desired=upgradeGame.amount*upgradeGame.multiplier;upgradeGame.target=available.reduce((a,b)=>Math.abs(a.price-desired)<=Math.abs(b.price-desired)?a:b)}}
+  if(upgradeGame.spinning)return;
+  upgradeGame.multiplier=clampValue(value,1.01,100);
+  if(upgradeGame.stakeGift){
+    const available=UPG_GIFTS.filter(validUpgradeTarget);
+    if(!available.length){showGiftToast("Нет подходящих подарков");return}
+    const desired=upgradeBet()*upgradeGame.multiplier;
+    upgradeGame.target=available.reduce((a,b)=>Math.abs(a.price-desired)<=Math.abs(b.price-desired)?a:b);
+  }else if(upgradeGame.target){
+    upgradeGame.amount=Math.max(1,Math.ceil(upgradeGame.target.price/upgradeGame.multiplier*100-1e-8)/100);
+    document.getElementById("uAmount").value=String(upgradeGame.amount);
+  }else if(upgradeGame.amount>=1){
+    const available=UPG_GIFTS.filter(validUpgradeTarget);
+    if(available.length){
+      const desired=upgradeGame.amount*upgradeGame.multiplier;
+      upgradeGame.target=available.reduce((a,b)=>Math.abs(a.price-desired)<=Math.abs(b.price-desired)?a:b);
+    }
+  }
   clearUpgradeResult();updateUpgradeUI();
 }
 function selectUpgradeStake(slug){
-  const gift=UPG_GIFT_MAP.get(canonicalGiftId(slug));if(!gift||!inventoryQty(gift.slug)){showGiftToast("Подарок уже отсутствует в инвентаре.");return}
+  const gift=UPG_GIFT_MAP.get(canonicalGiftId(slug));
+  if(!gift||!inventoryQty(gift.slug)){showGiftToast("Подарок уже отсутствует в инвентаре.");return false}
+  if(!findServerInventoryItem(gift.slug)){showGiftToast("Подарок пока не найден в серверном инвентаре.");return false}
   upgradeGame.stakeGift=gift;upgradeGame.amount=0;document.getElementById("uAmount").value="";
-  if(!validUpgradeTarget(upgradeGame.target))upgradeGame.target=UPG_GIFTS.slice().sort((a,b)=>a.price-b.price).find(g=>g.price>gift.price&&g.price/gift.price<=100)||null;
+  if(!validUpgradeTarget(upgradeGame.target)){
+    upgradeGame.target=UPG_GIFTS.slice().sort((a,b)=>a.price-b.price).find(item=>item.price>gift.price&&item.price/gift.price<=100)||null;
+  }
   clearUpgradeResult();updateUpgradeUI();
+  return true;
 }
-function selectUpgradeTarget(slug){const gift=UPG_GIFT_MAP.get(slug);if(!gift||!validUpgradeTarget(gift))return;upgradeGame.target=gift;clearUpgradeResult();updateUpgradeUI()}
-function openUpgradeWithStake(slug){if(upgradeGame.spinning){showGiftToast("Дождись окончания апгрейда.");return}selectUpgradeStake(slug);showTab("upgradeScreen",document.getElementById("navGames"));updateUpgradeUI();window.scrollTo({top:0,behavior:"smooth"})}
-function openUpgrade(){showTab("upgradeScreen",document.getElementById("navGames"));updateUpgradeUI();window.scrollTo({top:0,behavior:"smooth"})}
+function selectUpgradeTarget(slug){
+  const gift=UPG_GIFT_MAP.get(slug);
+  if(!gift||!validUpgradeTarget(gift))return;
+  upgradeGame.target=gift;clearUpgradeResult();updateUpgradeUI();
+}
+function openUpgradeWithStake(slug){
+  if(upgradeGame.spinning){showGiftToast("Дождись окончания апгрейда.");return}
+  if(!selectUpgradeStake(slug))return;
+  showTab("upgradeScreen",document.getElementById("navGames"));
+  updateUpgradeUI();window.scrollTo({top:0,behavior:"smooth"});
+}
+function openUpgrade(){
+  showTab("upgradeScreen",document.getElementById("navGames"));
+  updateUpgradeUI();window.scrollTo({top:0,behavior:"smooth"});
+}
 function closeUpgrade(){showTab("menu",document.getElementById("navGames"))}
 function openUpgradeSheet(mode,title){
-  if(upgradeGame.spinning)return;upgradeGame.sheetMode=mode;document.getElementById("uSheetTitle").textContent=title;document.getElementById("uSheetTools").innerHTML="";document.getElementById("uSheetContent").innerHTML="";
-  document.getElementById("uOverlay").classList.add("open");document.getElementById("uSheet").classList.add("open");document.getElementById("uSheet").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+  if(upgradeGame.spinning)return;
+  upgradeGame.sheetMode=mode;
+  document.getElementById("uSheetTitle").textContent=title;
+  document.getElementById("uSheetTools").innerHTML="";
+  document.getElementById("uSheetContent").innerHTML="";
+  document.getElementById("uOverlay").classList.add("open");
+  document.getElementById("uSheet").classList.add("open");
+  document.getElementById("uSheet").setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
 }
-function closeUpgradeSheet(){document.getElementById("uOverlay").classList.remove("open");document.getElementById("uSheet").classList.remove("open");document.getElementById("uSheet").setAttribute("aria-hidden","true");document.body.style.overflow="";upgradeGame.sheetMode=""}
+function closeUpgradeSheet(){
+  document.getElementById("uOverlay").classList.remove("open");
+  document.getElementById("uSheet").classList.remove("open");
+  document.getElementById("uSheet").setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+  upgradeGame.sheetMode="";
+}
 function openUpgradeCatalog(){
   openUpgradeSheet("catalog","Выберите подарок");
   document.getElementById("uSheetTools").innerHTML=`<input class="u-sheet-search" id="uGiftSearch" placeholder="Поиск подарка..." autocomplete="off"><div class="u-catalog-tabs" id="uCatalogTabs"><button type="button" data-u-filter="all">Все</button><button type="button" data-u-filter="standard">Обычные</button><button type="button" data-u-filter="nft">Коллекционные</button></div><div class="u-sheet-filters"><span id="uCatalogCount"></span><select id="uGiftSort"><option value="asc">Сначала дешёвые</option><option value="desc">Сначала дорогие</option><option value="name">По названию</option></select></div>${upgradeGame.target?`<div class="u-summary"><span>Выбрано: ${escHTML(upgradeGame.target.name)}</span><button type="button" data-u-clear-target>Сбросить</button></div>`:""}`;
-  document.getElementById("uGiftSort").value=upgradeGame.sort;renderUpgradeCatalog();
+  document.getElementById("uGiftSort").value=upgradeGame.sort;
+  renderUpgradeCatalog();
 }
 function renderUpgradeCatalog(){
-  const search=(document.getElementById("uGiftSearch")?.value||"").trim().toLowerCase();let list=UPG_GIFTS.filter(g=>g.name.toLowerCase().includes(search));
-  if(upgradeGame.filter==="standard")list=list.filter(g=>g.standard);if(upgradeGame.filter==="nft")list=list.filter(g=>!g.standard);
-  if(upgradeGame.sort==="asc")list.sort((a,b)=>a.price-b.price);else if(upgradeGame.sort==="desc")list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>a.name.localeCompare(b.name,"ru"));
-  document.querySelectorAll("#uCatalogTabs [data-u-filter]").forEach(b=>b.classList.toggle("active",b.dataset.uFilter===upgradeGame.filter));
-  const count=document.getElementById("uCatalogCount");if(count)count.textContent="Подарков: "+list.length;
+  const search=(document.getElementById("uGiftSearch")?.value||"").trim().toLowerCase();
+  let list=UPG_GIFTS.filter(gift=>gift.name.toLowerCase().includes(search));
+  if(upgradeGame.filter==="standard")list=list.filter(gift=>gift.standard);
+  if(upgradeGame.filter==="nft")list=list.filter(gift=>!gift.standard);
+  if(upgradeGame.sort==="asc")list.sort((a,b)=>a.price-b.price);
+  else if(upgradeGame.sort==="desc")list.sort((a,b)=>b.price-a.price);
+  else list.sort((a,b)=>a.name.localeCompare(b.name,"ru"));
+  document.querySelectorAll("#uCatalogTabs [data-u-filter]").forEach(button=>button.classList.toggle("active",button.dataset.uFilter===upgradeGame.filter));
+  const count=document.getElementById("uCatalogCount");
+  if(count)count.textContent="Подарков: "+list.length;
   const content=document.getElementById("uSheetContent");
-  content.innerHTML=list.length?`<div class="u-gift-grid">${list.map(g=>{const selected=upgradeGame.target?.slug===g.slug,available=validUpgradeTarget(g);return `<article class="u-gift-card${selected?" selected":""}${!available?" unavailable":""}">${giftArtHTML(g.slug,"upgrade")}<div class="u-gift-name">${escHTML(g.name)}</div><div class="u-gift-price">${fmtStars(g.price)} ★</div><button type="button" data-u-select="${g.slug}" ${available?"":"disabled"}>${!available?"Недоступно":selected?"✓ Выбрано":"Выбрать"}</button></article>`}).join("")}</div>`:`<div class="u-sheet-empty">Подарки не найдены</div>`;
+  content.innerHTML=list.length?`<div class="u-gift-grid">${list.map(gift=>{
+    const selected=upgradeGame.target?.slug===gift.slug,available=validUpgradeTarget(gift);
+    return `<article class="u-gift-card${selected?" selected":""}${!available?" unavailable":""}">${giftArtHTML(gift.slug,"upgrade")}<div class="u-gift-name">${escHTML(gift.name)}</div><div class="u-gift-price">${fmtStars(gift.price)} ★</div><button type="button" data-u-select="${gift.slug}" ${available?"":"disabled"}>${!available?"Недоступно":selected?"✓ Выбрано":"Выбрать"}</button></article>`;
+  }).join("")}</div>`:`<div class="u-sheet-empty">Подарки не найдены</div>`;
   bindGiftImages(content);
 }
-function openUpgradeStakeSheet(){
-  openUpgradeSheet("stake","Выберите ставку");const tools=document.getElementById("uSheetTools");
+async function openUpgradeStakeSheet(){
+  if(upgradeGame.spinning)return;
+  await refreshServerInventory();
+  openUpgradeSheet("stake","Выберите ставку");
+  const tools=document.getElementById("uSheetTools");
   tools.innerHTML=`<div class="u-stake-form"><label for="uSheetAmount">Ваш баланс: ${fmtStars(balance)} ★</label><input id="uSheetAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="Введите сумму от 1 ★" value="${upgradeGame.amount||""}"><div class="u-quick" id="uSheetQuick"><button type="button" data-u-sheet-quick="1">1</button><button type="button" data-u-sheet-quick="15">15</button><button type="button" data-u-sheet-quick="50">50</button><button type="button" data-u-sheet-quick="100">100</button><button type="button" data-u-sheet-quick="1000">1 000</button><button type="button" data-u-sheet-quick="max">МАКС</button></div><button class="u-apply" id="uApplyStars" type="button">Использовать звёзды</button></div><div class="u-sheet-filters"><span>Подарки из инвентаря</span><span>${totalInventoryCount()} шт.</span></div>`;
-  const gifts=UPG_GIFTS.filter(g=>inventoryQty(g.slug)>0).sort((a,b)=>a.price-b.price),content=document.getElementById("uSheetContent");
-  content.innerHTML=gifts.length?`<div class="u-gift-grid">${gifts.map(g=>`<article class="u-gift-card"><span class="u-gift-count">×${inventoryQty(g.slug)}</span>${giftArtHTML(g.slug,"upgrade")}<div class="u-gift-name">${escHTML(g.name)}</div><div class="u-gift-price">${fmtStars(g.price)} ★</div><button type="button" data-u-stake="${g.slug}" ${canUpgradeGift(g)?"":"disabled"}>${canUpgradeGift(g)?"Использовать":"Нет цели"}</button></article>`).join("")}</div>`:`<div class="u-sheet-empty">Инвентарь пуст. Подарки из кейсов и апгрейда можно использовать здесь.</div>`;
+  const gifts=UPG_GIFTS.filter(gift=>inventoryQty(gift.slug)>0).sort((a,b)=>a.price-b.price);
+  const content=document.getElementById("uSheetContent");
+  content.innerHTML=gifts.length?`<div class="u-gift-grid">${gifts.map(gift=>{
+    const available=canUpgradeGift(gift),remoteAvailable=serverInventoryCount(gift.slug)>0;
+    const disabled=!available||!remoteAvailable;
+    const label=!remoteAvailable?"Нет на сервере":!available?"Нет цели":"Использовать";
+    return `<article class="u-gift-card${disabled?" unavailable":""}"><span class="u-gift-count">×${inventoryQty(gift.slug)}</span>${giftArtHTML(gift.slug,"upgrade")}<div class="u-gift-name">${escHTML(gift.name)}</div><div class="u-gift-price">${fmtStars(gift.price)} ★</div><button type="button" data-u-stake="${gift.slug}" ${disabled?"disabled":""}>${label}</button></article>`;
+  }).join("")}</div>`:`<div class="u-sheet-empty">Инвентарь пуст. Подарки из кейсов и апгрейда можно использовать здесь.</div>`;
   bindGiftImages(content);
 }
 document.getElementById("uSheetTools").addEventListener("click",event=>{
-  const button=event.target.closest("button");if(!button)return;
+  const button=event.target.closest("button");
+  if(!button)return;
   if(button.dataset.uFilter){upgradeGame.filter=button.dataset.uFilter;renderUpgradeCatalog();return}
   if(button.hasAttribute("data-u-clear-target")){upgradeGame.target=null;closeUpgradeSheet();clearUpgradeResult();updateUpgradeUI();return}
-  if(button.dataset.uSheetQuick){const value=button.dataset.uSheetQuick;document.getElementById("uSheetAmount").value=value==="max"?String(upgradeMaxBet()):value;return}
-  if(button.id==="uApplyStars"){const value=parseUpgradeAmount(document.getElementById("uSheetAmount").value);if(value===null||value<1){showGiftToast("Минимальная ставка — 1 ★");return}if(value>balance){showGiftToast("Недостаточно звёзд");return}setUpgradeAmount(value);closeUpgradeSheet();return}
+  if(button.dataset.uSheetQuick){
+    const value=button.dataset.uSheetQuick;
+    document.getElementById("uSheetAmount").value=value==="max"?String(upgradeMaxBet()):value;
+    return;
+  }
+  if(button.id==="uApplyStars"){
+    const value=parseUpgradeAmount(document.getElementById("uSheetAmount").value);
+    if(value===null||value<1){showGiftToast("Минимальная ставка — 1 ★");return}
+    if(value>balance){showGiftToast("Недостаточно звёзд");return}
+    setUpgradeAmount(value);closeUpgradeSheet();return;
+  }
 });
-document.getElementById("uSheetTools").addEventListener("input",event=>{if(event.target.id==="uGiftSearch")renderUpgradeCatalog()});
-document.getElementById("uSheetTools").addEventListener("change",event=>{if(event.target.id==="uGiftSort"){upgradeGame.sort=event.target.value||"asc";renderUpgradeCatalog()}});
+document.getElementById("uSheetTools").addEventListener("input",event=>{
+  if(event.target.id==="uGiftSearch")renderUpgradeCatalog();
+});
+document.getElementById("uSheetTools").addEventListener("change",event=>{
+  if(event.target.id==="uGiftSort"){upgradeGame.sort=event.target.value||"asc";renderUpgradeCatalog()}
+});
 document.getElementById("uSheetContent").addEventListener("click",event=>{
-  const button=event.target.closest("button");if(!button||button.disabled)return;
+  const button=event.target.closest("button");
+  if(!button||button.disabled)return;
   if(button.dataset.uSelect){selectUpgradeTarget(button.dataset.uSelect);closeUpgradeSheet();return}
   if(button.dataset.uStake){selectUpgradeStake(button.dataset.uStake);closeUpgradeSheet()}
 });
@@ -1205,72 +1928,276 @@ document.getElementById("uTargetSlot").addEventListener("click",openUpgradeCatal
 document.getElementById("uCenterButton").addEventListener("click",openUpgradeCatalog);
 document.getElementById("uStakeSlot").addEventListener("click",openUpgradeStakeSheet);
 document.getElementById("uUseInventory").addEventListener("click",openUpgradeStakeSheet);
-document.getElementById("uAmount").addEventListener("input",event=>{if(upgradeGame.spinning)return;const value=parseUpgradeAmount(event.target.value);if(value===null){event.target.value=upgradeGame.amount||"";return}upgradeGame.amount=value;upgradeGame.stakeGift=null;clearUpgradeResult();updateUpgradeUI()});
+document.getElementById("uAmount").addEventListener("input",event=>{
+  if(upgradeGame.spinning)return;
+  const value=parseUpgradeAmount(event.target.value);
+  if(value===null){event.target.value=upgradeGame.amount||"";return}
+  upgradeGame.amount=value;upgradeGame.stakeGift=null;clearUpgradeResult();updateUpgradeUI();
+});
 document.getElementById("uClearAmount").addEventListener("click",()=>setUpgradeAmount(0));
-document.getElementById("uQuickAmounts").addEventListener("click",event=>{const button=event.target.closest("[data-u-amount]");if(!button||upgradeGame.spinning)return;const value=button.dataset.uAmount==="max"?upgradeMaxBet():Number(button.dataset.uAmount);if(value>balance){showGiftToast("Недостаточно звёзд");return}setUpgradeAmount(value)});
-document.getElementById("uMultButtons").addEventListener("click",event=>{const button=event.target.closest("[data-u-mult]");if(!button||upgradeGame.spinning)return;chooseUpgradeMultiplier(Number(button.dataset.uMult))});
-document.getElementById("uRange").addEventListener("input",event=>{if(upgradeGame.spinning)return;const value=Number(event.target.value),mult=1.01*Math.pow(100/1.01,value/1000);chooseUpgradeMultiplier(mult)});
-document.getElementById("uFast").addEventListener("click",()=>{if(upgradeGame.spinning)return;upgradeGame.fast=!upgradeGame.fast;saveUpgradePrefs();updateUpgradeUI();upgradeClickSound()});
-document.getElementById("uSound").addEventListener("click",()=>{upgradeGame.sound=!upgradeGame.sound;saveUpgradePrefs();updateUpgradeUI();if(upgradeGame.sound)upgradeClickSound()});
+document.getElementById("uQuickAmounts").addEventListener("click",event=>{
+  const button=event.target.closest("[data-u-amount]");
+  if(!button||upgradeGame.spinning)return;
+  const value=button.dataset.uAmount==="max"?upgradeMaxBet():Number(button.dataset.uAmount);
+  if(value>balance){showGiftToast("Недостаточно звёзд");return}
+  setUpgradeAmount(value);
+});
+document.getElementById("uMultButtons").addEventListener("click",event=>{
+  const button=event.target.closest("[data-u-mult]");
+  if(!button||upgradeGame.spinning)return;
+  chooseUpgradeMultiplier(Number(button.dataset.uMult));
+});
+document.getElementById("uRange").addEventListener("input",event=>{
+  if(upgradeGame.spinning)return;
+  const value=Number(event.target.value),multiplier=1.01*Math.pow(100/1.01,value/1000);
+  chooseUpgradeMultiplier(multiplier);
+});
+document.getElementById("uFast").addEventListener("click",()=>{
+  if(upgradeGame.spinning)return;
+  upgradeGame.fast=!upgradeGame.fast;saveUpgradePrefs();updateUpgradeUI();upgradeClickSound();
+});
+document.getElementById("uSound").addEventListener("click",()=>{
+  upgradeGame.sound=!upgradeGame.sound;saveUpgradePrefs();updateUpgradeUI();
+  if(upgradeGame.sound)upgradeClickSound();
+});
 document.getElementById("uInfo").addEventListener("click",()=>{
   openUpgradeSheet("rules","Как работает апгрейд");
-  document.getElementById("uSheetContent").innerHTML=`<div class="u-rules"><h3>Выбор ставки</h3>Введи сумму от 1 звезды или выбери подарок из общего инвентаря.<h3>Выбор цели</h3>Цель должна быть дороже ставки. Максимальный множитель — ×100.<h3>Шанс улучшения</h3>Ставка ÷ стоимость цели × 100%. Например, 5 ★ на подарок за 15 ★ — шанс 33,33%.<h3>Результат</h3>При победе подарок добавляется в инвентарь профиля. При проигрыше ставка теряется.<h3>Быстрый режим</h3>Сокращает анимацию вращения, не меняя вероятность.<h3>Продажа</h3>Подарки можно продать в профиле по указанной игровой стоимости.</div>`;
+  document.getElementById("uSheetContent").innerHTML=`<div class="u-rules"><h3>Выбор ставки</h3>Введи сумму от 1 звезды или выбери подарок из серверного инвентаря.<h3>Выбор цели</h3>Цель должна быть дороже ставки. Максимальный множитель — ×100.<h3>Шанс улучшения</h3>Ставка ÷ стоимость цели × 100%. Например, 5 ★ на подарок за 15 ★ — шанс 33,33%.<h3>Бонусная зона ×2</h3>Если стрелка попадает в синюю зону у нижнего края круга, запускается серия попыток с растущим множителем. Результат рассчитывается сервером.<h3>Результат</h3>При победе подарок добавляется в инвентарь профиля. При проигрыше ставка теряется.<h3>Быстрый режим</h3>Сокращает анимацию вращения, не меняя результат.</div>`;
 });
-function upgradeSetStatus(text,color="#96a9cd"){document.getElementById("uStatus").textContent=text;document.getElementById("uStatus").style.color=color}
+
+function upgradeSetStatus(text,color="#96a9cd"){
+  document.getElementById("uStatus").textContent=text;
+  document.getElementById("uStatus").style.color=color;
+}
 
 /* Звук апгрейдера */
 let upgradeAudio=null;
-function initUpgradeAudio(){if(!upgradeGame.sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!upgradeAudio&&AC)upgradeAudio=new AC();if(upgradeAudio?.state==="suspended")upgradeAudio.resume().catch(()=>{})}catch(e){}}
+function initUpgradeAudio(){
+  if(!upgradeGame.sound)return;
+  try{
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!upgradeAudio&&AudioContextClass)upgradeAudio=new AudioContextClass();
+    if(upgradeAudio?.state==="suspended")upgradeAudio.resume().catch(()=>{});
+  }catch(e){}
+}
 function upgradeTone(frequency,duration=.09,volume=.04,delay=0,type="sine"){
   if(!upgradeAudio||!upgradeGame.sound)return;
-  try{const oscillator=upgradeAudio.createOscillator(),gain=upgradeAudio.createGain(),start=upgradeAudio.currentTime+delay;oscillator.type=type;oscillator.frequency.value=frequency;gain.gain.setValueAtTime(volume,start);gain.gain.exponentialRampToValueAtTime(.001,start+duration);oscillator.connect(gain);gain.connect(upgradeAudio.destination);oscillator.start(start);oscillator.stop(start+duration)}catch(e){}
+  try{
+    const oscillator=upgradeAudio.createOscillator(),gain=upgradeAudio.createGain(),start=upgradeAudio.currentTime+delay;
+    oscillator.type=type;oscillator.frequency.value=frequency;
+    gain.gain.setValueAtTime(volume,start);gain.gain.exponentialRampToValueAtTime(.001,start+duration);
+    oscillator.connect(gain);gain.connect(upgradeAudio.destination);oscillator.start(start);oscillator.stop(start+duration);
+  }catch(e){}
 }
 function upgradeClickSound(){initUpgradeAudio();upgradeTone(650,.06,.025)}
 function upgradeWinSound(){upgradeTone(523,.2,.06);upgradeTone(659,.2,.06,.1);upgradeTone(784,.25,.06,.2);upgradeTone(1047,.4,.07,.3)}
 function upgradeLoseSound(){upgradeTone(250,.2,.04,0,"triangle");upgradeTone(170,.4,.04,.15,"triangle")}
 function spinUpgradeWheel(start,end,duration){
   return new Promise(resolve=>{
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.getElementById("uPointer").style.transform=`rotate(${end}deg)`;resolve();return}
-    const startTime=performance.now();let previousTick=-1;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      document.getElementById("uPointer").style.transform=`rotate(${end}deg)`;
+      resolve();return;
+    }
+    const startTime=performance.now();
+    let previousTick=-1;
     function animate(now){
-      const progress=clampValue((now-startTime)/duration,0,1),eased=1-Math.pow(1-progress,4),angle=start+(end-start)*eased;
+      const progress=clampValue((now-startTime)/duration,0,1);
+      const eased=1-Math.pow(1-progress,4);
+      const angle=start+(end-start)*eased;
       document.getElementById("uPointer").style.transform=`rotate(${angle}deg)`;
-      const tick=Math.floor(angle/20);if(tick!==previousTick&&progress<.98&&upgradeGame.sound){previousTick=tick;upgradeTone(500+(1-progress)*450,.023,.015,0,"triangle")}
-      if(progress<1)requestAnimationFrame(animate);else{document.getElementById("uPointer").style.transform=`rotate(${end}deg)`;resolve()}
+      const tick=Math.floor(angle/20);
+      if(tick!==previousTick&&progress<.98&&upgradeGame.sound){
+        previousTick=tick;
+        upgradeTone(500+(1-progress)*450,.023,.015,0,"triangle");
+      }
+      if(progress<1)requestAnimationFrame(animate);
+      else{document.getElementById("uPointer").style.transform=`rotate(${end}deg)`;resolve()}
     }
     requestAnimationFrame(animate);
   });
 }
+async function animateUpgradeTo(targetAngle,duration,turns){
+  const start=upgradeGame.rotation;
+  const stop=wrapDegrees(targetAngle);
+  const end=Math.ceil(start/360)*360+turns*360+stop;
+  await spinUpgradeWheel(start,end,duration);
+  upgradeGame.rotation=stop;
+  document.getElementById("uPointer").style.transform=`rotate(${stop}deg)`;
+}
+function showUpgradeStreakStep(step,index){
+  const center=document.getElementById("uCenterButton");
+  const gift=UPG_GIFT_MAP.get(canonicalGiftId(step.slug));
+  const labels=[2,4,8,16,32,64,100];
+  const streakMultiplier=labels[index]||100;
+  center.dataset.key="bonus-streak";
+  center.classList.add("streak-mode");
+  center.innerHTML=`<span class="u-streak-kicker">БОНУСНЫЙ СТРИК</span><b class="u-streak-mult">×${streakMultiplier}</b>${gift?giftArtHTML(gift.slug,"upgrade"):""}<span class="u-center-name">${escHTML(gift?gift.name:"NFT")}</span><span class="u-center-price">${fmtStars(Number(step.price)||0)} ★</span>`;
+  const chance=document.getElementById("uChance");
+  const multiplier=document.getElementById("uMultiplier");
+  chance.textContent=fmtStars(Number(step.chance)||0)+"%";
+  multiplier.textContent="×"+streakMultiplier;
+  const zone=document.getElementById("uZoneLabel");
+  if(zone)zone.textContent="×"+streakMultiplier;
+  bindGiftImages(center);
+  return streakMultiplier;
+}
 let upgradeConfettiFrame=0;
 function launchUpgradeConfetti(){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;cancelAnimationFrame(upgradeConfettiFrame);
-  const canvas=document.getElementById("uConfetti"),ctx=canvas.getContext("2d");if(!ctx)return;
-  const width=canvas.width=innerWidth,height=canvas.height=innerHeight,colors=["#ffcf54","#fff0a5","#8f60ff","#5988ff","#4ce6ae","#fff"],particles=[];
-  for(let i=0;i<100;i++)particles.push({x:width/2,y:height*.35,vx:(Math.random()-.5)*17,vy:-Math.random()*13-3,size:Math.random()*7+3,color:colors[Math.floor(Math.random()*colors.length)],angle:Math.random()*6,speed:Math.random()*.25-.125});
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  cancelAnimationFrame(upgradeConfettiFrame);
+  const canvas=document.getElementById("uConfetti"),context=canvas.getContext("2d");
+  if(!context)return;
+  const width=canvas.width=innerWidth,height=canvas.height=innerHeight;
+  const colors=["#ffcf54","#fff0a5","#8f60ff","#5988ff","#4ce6ae","#fff"],particles=[];
+  for(let index=0;index<100;index++){
+    particles.push({x:width/2,y:height*.35,vx:(Math.random()-.5)*17,vy:-Math.random()*13-3,size:Math.random()*7+3,color:colors[Math.floor(Math.random()*colors.length)],angle:Math.random()*6,speed:Math.random()*.25-.125});
+  }
   let frame=0;
-  function draw(){ctx.clearRect(0,0,width,height);frame++;for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.vx*=.99;p.angle+=p.speed;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.globalAlpha=clampValue((120-frame)/50,0,1);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.6);ctx.restore()}if(frame<120)upgradeConfettiFrame=requestAnimationFrame(draw);else ctx.clearRect(0,0,width,height)}
+  function draw(){
+    context.clearRect(0,0,width,height);frame++;
+    for(const particle of particles){
+      particle.x+=particle.vx;particle.y+=particle.vy;particle.vy+=.32;particle.vx*=.99;particle.angle+=particle.speed;
+      context.save();context.translate(particle.x,particle.y);context.rotate(particle.angle);
+      context.globalAlpha=clampValue((120-frame)/50,0,1);context.fillStyle=particle.color;
+      context.fillRect(-particle.size/2,-particle.size/2,particle.size,particle.size*.6);context.restore();
+    }
+    if(frame<120)upgradeConfettiFrame=requestAnimationFrame(draw);
+    else context.clearRect(0,0,width,height);
+  }
   draw();
 }
+
 document.getElementById("uUpgrade").addEventListener("click",async()=>{
-  if(!canUpgradeNow())return;initUpgradeAudio();
-  const prize=upgradeGame.target,item=upgradeGame.stakeGift,cost=upgradeBet(),probability=upgradeChance(),multiplier=upgradeMultiplier();
-  if(probability<=0||probability>=1||multiplier>100||cost<1)return;
-  upgradeGame.spinning=true;document.getElementById("uWheel").classList.remove("win","lose");upgradeSetStatus("Стрелка вращается...","#aec1ff");
-  const roll=upgradeRandom(),win=roll<probability;if(item)removeGiftInventory(item.slug,1,false);else balance=round2(balance-cost);if(win)addGiftInventory(prize.slug,1,false);
-  saveUnifiedInventory();updateBalance();
-  const start=upgradeGame.rotation,stopAngle=roll*360,turns=upgradeGame.fast?3:7,end=Math.ceil(start/360)*360+turns*360+stopAngle;
+  if(!canUpgradeNow())return;
+  if(!tg?.initData){showGiftToast("Открой приложение в Telegram.");return}
+  initUpgradeAudio();
+
+  const target=upgradeGame.target;
+  const stakeGift=upgradeGame.stakeGift;
+  const bet=Math.floor(upgradeBet());
+  if(!target||bet<1){showGiftToast("Проверь ставку и подарок.");return}
+
+  upgradeGame.spinning=true;
+  document.getElementById("uWheel").classList.remove("win","lose","bonus");
+  upgradeSetStatus("Проверяем раунд на сервере...","#aec1ff");
+  updateUpgradeUI();
+
   try{
-    await spinUpgradeWheel(start,end,upgradeGame.fast?1050:4600);upgradeGame.rotation=stopAngle;document.getElementById("uPointer").style.transform=`rotate(${upgradeGame.rotation}deg)`;
-    if(win){document.getElementById("uWheel").classList.add("win");upgradeSetStatus("Успех! "+prize.name+" добавлен в инвентарь","#4ce6ae");showGiftToast("Вы получили "+prize.name+" · "+fmtStars(prize.price)+" ★");upgradeWinSound();launchUpgradeConfetti();try{navigator.vibrate?.([60,40,100])}catch(e){}}
-    else{document.getElementById("uWheel").classList.add("lose");upgradeSetStatus("Неудача. Ставка потеряна","#ff6684");upgradeLoseSound();try{navigator.vibrate?.(80)}catch(e){}}
-  }finally{if(item&&!inventoryQty(item.slug))upgradeGame.stakeGift=null;upgradeGame.spinning=false;updateUpgradeUI()}
+    let stakeItem=null;
+    if(stakeGift){
+      await refreshServerInventory();
+      stakeItem=findServerInventoryItem(stakeGift.slug);
+      if(!stakeItem)throw new Error("Подарок не найден в серверном инвентаре");
+    }
+
+    const requestId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2);
+    const requestPayload={
+      bet,
+      targetSlug:target.slug,
+      targetPrice:target.price,
+      requestId
+    };
+    if(stakeItem)requestPayload.stakeItemId=stakeItem.id;
+
+    let result;
+    try{
+      result=await apiPost('/upgrade/start',requestPayload);
+    }catch(startError){
+      try{result=await apiPost('/upgrade/finish',{requestId})}
+      catch(recoveryError){throw startError}
+    }
+
+    if(!result||!result.ok)throw new Error(result?.error||"Сервер не подтвердил апгрейд");
+
+    if(Number.isFinite(Number(result.bal)))balance=Number(result.bal);
+    if(stakeGift)removeGiftInventory(stakeGift.slug,1,false);
+    updateBalance();
+
+    const wheel=result.wheel||makeUpgradeWheelGeometry(Number(result.chance)||0,Number(result.bonusZone?.width)||2);
+    setUpgradeWheelGeometry(wheel);
+    const zoneLabel=document.getElementById("uZoneLabel");
+    if(zoneLabel)zoneLabel.textContent="×2";
+    const rawStop=Number.isFinite(Number(wheel.stopAngle))?Number(wheel.stopAngle):180;
+    const firstStop=wrapDegrees(rawStop-180);
+
+    upgradeSetStatus(result.bonusTriggered?"Попадание в синюю зону! Запускаем стрик ×2":"Стрелка вращается...","#aec1ff");
+    await animateUpgradeTo(firstStop,upgradeGame.fast?1050:4600,upgradeGame.fast?3:7);
+
+    if(result.bonusTriggered){
+      document.getElementById("uWheel").classList.add("bonus");
+      const steps=Array.isArray(result.bonusSteps)?result.bonusSteps:[];
+      for(let index=0;index<steps.length;index++){
+        const step=steps[index];
+        const multiplier=showUpgradeStreakStep(step,index);
+        const stepChance=clampValue(Number(step.chance)||0,0,100);
+        const stepWheel=makeUpgradeWheelGeometry(stepChance,0);
+        setUpgradeWheelGeometry(stepWheel);
+        const wheelElement=document.getElementById("uWheel");
+        wheelElement.classList.remove("win","lose");
+        upgradeSetStatus(`Стрик ×${multiplier}: ${step.won?"зона выигрыша":"мимо — следующий множитель"}`,step.won?"#4ce6ae":"#8fe6ff");
+        const stepAngle=angleForWheelSector(stepWheel,!!step.won);
+        await animateUpgradeTo(stepAngle,upgradeGame.fast?480:1100,upgradeGame.fast?2:4);
+        if(step.won){
+          wheelElement.classList.add("win");
+          break;
+        }
+        wheelElement.classList.add("lose");
+        await wait(upgradeGame.fast?120:260);
+      }
+    }
+
+    const won=!!result.win;
+    const prize=UPG_GIFT_MAP.get(canonicalGiftId(result.prizeSlug||result.prize));
+    if(won&&prize)addGiftInventory(prize.slug,1,false);
+    saveUnifiedInventory();
+    updateBalance();
+
+    if(won){
+      document.getElementById("uWheel").classList.remove("lose");
+      document.getElementById("uWheel").classList.add("win");
+      upgradeSetStatus("Успех! "+(prize?prize.name:"Подарок")+" добавлен в инвентарь","#4ce6ae");
+      showGiftToast("Вы получили "+(prize?prize.name:"подарок")+" · "+fmtStars(prize?prize.price:(Number(result.prizePrice)||0))+" ★");
+      upgradeWinSound();launchUpgradeConfetti();
+      try{navigator.vibrate?.([60,40,100])}catch(e){}
+    }else{
+      document.getElementById("uWheel").classList.remove("win");
+      document.getElementById("uWheel").classList.add("lose");
+      upgradeSetStatus("Неудача. Ставка потеряна","#ff6684");
+      upgradeLoseSound();
+      try{navigator.vibrate?.(80)}catch(e){}
+    }
+
+    await refreshServerInventory();
+  }catch(error){
+    upgradeSetStatus(error.message||"Ошибка апгрейда","#ff879b");
+    showGiftToast(error.message||"Не удалось выполнить апгрейд");
+  }finally{
+    upgradeGame.spinning=false;
+    document.getElementById("uCenterButton").dataset.key="";
+    document.getElementById("uCenterButton").classList.remove("streak-mode");
+    updateUpgradeUI();
+  }
 });
 
 /* Инициализация интерфейса подарков */
-window.__jerupGiftUIRefresh=()=>{updateUpgradeUI();const profile=document.getElementById("profileScreen");if(profile&&!profile.classList.contains("hidden"))renderProfileInventory()};
+window.__jerupGiftUIRefresh=()=>{
+  if(!upgradeGame.spinning)updateUpgradeUI();
+  const profile=document.getElementById("profileScreen");
+  if(profile&&!profile.classList.contains("hidden"))renderProfileInventory();
+};
 if(localRead(GIFT_STORE_KEY)===null)saveUnifiedInventory();
-renderProfileInventory();updateUpgradeUI();
-for(let i=0;i<50;i++){const s=document.createElement('div');s.className='snow';s.textContent=['❄','❅','❆'][Math.floor(Math.random()*3)];s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*14)+'px';s.style.animationDuration=(6+Math.random()*10)+'s';s.style.animationDelay=(Math.random()*10)+'s';document.body.appendChild(s)}
+renderProfileInventory();
+updateUpgradeUI();
+for(let index=0;index<50;index++){
+  const snow=document.createElement('div');
+  snow.className='snow';
+  snow.textContent=['❄','❅','❆'][Math.floor(Math.random()*3)];
+  snow.style.left=Math.random()*100+'vw';
+  snow.style.fontSize=(8+Math.random()*14)+'px';
+  snow.style.animationDuration=(6+Math.random()*10)+'s';
+  snow.style.animationDelay=(Math.random()*10)+'s';
+  document.body.appendChild(snow);
+}
 updateBalance();
 </script>
 </body>
