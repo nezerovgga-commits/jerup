@@ -666,6 +666,40 @@ nav button.active svg{filter:none}
 .room-line{float:right;line-height:44px;font-size:12px;color:var(--muted)}
 .u-ticks{filter:grayscale(1)}
 #uPointer{filter:grayscale(1) brightness(1.3)}#uMultiplier{color:var(--text)!important}
+.u-status,.u-chance-panel,.u-slot-body,.u-inventory-link{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.live-bar{align-items:stretch}
+.live-bar>strong{flex-direction:column-reverse;justify-content:center;gap:5px;padding:6px 4px;background:var(--card);border-radius:14px;font-size:10px}
+.live-bar>strong::before{flex:none}
+.live-item{--c:#3B82F6;display:flex;align-items:center;gap:8px;width:164px;height:62px;padding:6px 8px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-bottom:3px solid var(--c);background:linear-gradient(120deg,color-mix(in srgb,var(--c) 28%,var(--card)),var(--card))}
+.live-item.t2{--c:#A855F7}.live-item.t3{--c:#F0616D}
+.live-art{width:42px;height:42px;display:grid;place-items:center;flex:none;--gift-size:40px}.live-art .gift-art{--gift-size:40px}
+.live-info{display:grid;gap:2px;min-width:0}
+.live-item .live-user{display:flex;align-items:center;gap:5px;color:var(--text);font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden}
+.live-user i{width:18px;height:18px;flex:none;border-radius:50%;overflow:hidden;background:var(--card2);display:grid;place-items:center;font-style:normal;font-size:10px}.live-user img{width:100%;height:100%;object-fit:cover}
+.live-item b{color:var(--green);font-size:15px}
+.case-card.sc{padding:0;overflow:hidden;border-radius:18px;background:var(--card2);border:1px solid var(--line);text-align:left}
+.sc-art{position:relative;aspect-ratio:1;overflow:hidden;background:radial-gradient(circle,hsl(var(--h) 80% 60%/.55),transparent 62%),repeating-conic-gradient(from 0deg,hsl(var(--h) 80% 70%/.12) 0 8deg,transparent 8deg 24deg),#171B2B}
+.sc-art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffffff80 1px,transparent 1.5px);background-size:47px 53px,31px 37px;opacity:.5}
+.sc-art::after{content:"";position:absolute;left:-15%;right:-15%;bottom:-24%;height:38%;border-radius:50%;background:linear-gradient(#cfdcff,#7f8fc4)}
+.sc-hero,.sc-mini{position:absolute;z-index:1;display:grid;place-items:center;filter:drop-shadow(0 6px 8px #0007)}
+.sc-hero{inset:22%}.sc-hero .gift-art{--gift-size:clamp(70px,23vw,108px)}
+.sc-mini{width:28%;height:28%}.sc-mini .gift-art{--gift-size:clamp(30px,10vw,46px)}
+.sc-mini.m0{left:4%;top:5%}.sc-mini.m1{right:4%;top:5%}.sc-mini.m2{left:4%;bottom:5%}.sc-mini.m3{right:4%;bottom:5%}
+.sc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:10px}
+.sc-foot h3{margin:0;font-size:14px;color:var(--text)}
+.sc-price{padding:6px 11px;border-radius:99px;background:var(--accent);color:#fff;font-weight:800;font-size:13px;white-space:nowrap}
+#winSheet{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;background:#000a}
+.ws{width:100%;max-width:480px;max-height:92%;overflow:auto;padding:16px 16px calc(16px + var(--bottom));background:var(--card);border-radius:24px 24px 0 0;text-align:center;color:var(--text);animation:wsUp .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes wsUp{from{transform:translateY(100%)}}
+.ws-head{display:flex;justify-content:space-between;align-items:center}.ws-head h3{margin:0}
+.ws button{border:0;border-radius:99px;min-height:50px;font:inherit;font-weight:700;color:#fff;background:var(--card2)}
+.ws-head button{width:44px;min-height:44px}
+.ws-art{height:180px;display:grid;place-items:center}.ws-art .gift-art{--gift-size:150px}
+.ws-name{font-size:18px;font-weight:700}.ws-price{font-size:28px;font-weight:800;margin:4px 0 16px}
+.ws p{color:var(--muted);font-size:12px}
+.ws-row{display:flex;gap:10px;margin-bottom:10px}.ws-row button{flex:1}
+.ws button.ws-main{background:var(--accent)}.ws button.ws-up{background:#FFD24D;color:#17120A}
+.ws>.ws-main{width:100%}
 </style>
 </head>
 <body>
@@ -699,7 +733,7 @@ nav button.active svg{filter:none}
   <button class="btn-top" onclick="openDeposit()">Пополнить</button>
   <div class="avatar" id="headerAvatar" onclick="openProfile()">?</div>
 </header>
-<div class="live-bar"><strong>Live</strong><div id="liveList" class="live-list"><span class="live-empty">Пока нет выигрышей</span></div></div>
+<div class="live-bar"><strong>LIVE</strong><div id="liveList" class="live-list"><span class="live-empty">Пока нет выигрышей</span></div></div>
 <main>
 <section id="menu">
   <div class="home-heading"><div><h1>Игры</h1><p>Выбирай игру и начинай играть</p></div></div>
@@ -864,7 +898,8 @@ async function loadLive(){
   try{
     const j=await (await fetch(API+'/live')).json(),box=document.getElementById('liveList');
     if(!Array.isArray(j.items)||!j.items.length)return;
-    box.replaceChildren(...j.items.map(w=>{const item=document.createElement('div');item.className='live-item';const top=document.createElement('b');top.textContent=w.prize+' · '+w.amount+' ★';const sub=document.createElement('span');sub.textContent=w.name+' · '+w.game;item.append(top,sub);return item}));
+    const html=j.items.map(w=>{const tier=w.amount>=5000?'t3':w.amount>=500?'t2':'t1';const art=w.slug?giftArtHTML(w.slug,"case",true):'<svg width="34" height="34"><use href="#bomb"/></svg>';const ava=/^https:\/\//.test(w.photo||'')?`<img src="${escHTML(w.photo)}" alt="">`:escHTML(String(w.name||'?').slice(0,1));return `<div class="live-item ${tier}"><div class="live-art">${art}</div><div class="live-info"><span class="live-user"><i>${ava}</i>${escHTML(w.name)}</span><b>${fmtStars(Number(w.amount)||0)} ★</b></div></div>`}).join('');
+    if(box.dataset.html!==html){box.dataset.html=html;box.innerHTML=html}
   }catch(e){}
 }
 loadLive();setInterval(loadLive,5000);
@@ -1306,7 +1341,10 @@ function renderCaseArt(data,detail=false){
 function visibleCases(){let list=CASES.slice();if(caseUI.sort==="price-up")list.sort((a,b)=>a.cost-b.cost);if(caseUI.sort==="price-down")list.sort((a,b)=>b.cost-a.cost);return list}
 function renderCaseCard(data){
   const search=(data.title+" "+data.description+" "+caseTypeLabel(data)).toLowerCase();
-  return `<button class="case-card" type="button" data-case-action="select" data-case-id="${escHTML(data.id)}" data-categories="${escHTML(data.categories.join(" "))}" data-search="${escHTML(search)}">${renderCaseArt(data)}<div class="case-card-body"><div class="case-title-line"><h3>${escHTML(data.title)}</h3><span class="case-type">${escHTML(caseTypeLabel(data))}</span></div><p class="case-description">${escHTML(data.description)}</p><div class="case-card-footer"><span class="case-price">${fmtStars(data.cost)} ★</span><span class="case-open-label">Открыть →</span></div></div></button>`;
+  const value=id=>CASE_STAR_REWARDS[id]?.amount??UPG_GIFT_MAP.get(canonicalGiftId(id))?.price??0;
+  const [hero,...side]=data.drops.map(d=>d.id).sort((a,b)=>value(b)-value(a));
+  const hue=(CASES.indexOf(data)*67+140)%360;
+  return `<button class="case-card sc" style="--h:${hue}" type="button" data-case-action="select" data-case-id="${escHTML(data.id)}" data-categories="${escHTML(data.categories.join(" "))}" data-search="${escHTML(search)}"><div class="sc-art"><div class="sc-hero">${giftArtHTML(hero,"case",true)}</div>${side.slice(0,4).map((id,i)=>`<div class="sc-mini m${i}">${giftArtHTML(id,"case",true)}</div>`).join("")}</div><div class="sc-foot"><h3>${escHTML(data.title)}</h3><span class="sc-price">${fmtStars(data.cost)} ★</span></div></button>`;
 }
 function renderCaseCatalog(){
   const starCase=CASES.find(c=>c.id==="star");
@@ -1370,6 +1408,22 @@ function animateCaseRoll(){
   });
   setTimeout(()=>{if(shell)shell.classList.remove("case-rolling")},duration+700);return duration;
 }
+function showWinSheet(data,results){
+  document.getElementById('winSheet')?.remove();
+  const value=id=>CASE_STAR_REWARDS[id]?.amount??UPG_GIFT_MAP.get(canonicalGiftId(id))?.price??0;
+  const id=results.slice().sort((a,b)=>value(b)-value(a))[0],isStars=!!CASE_STAR_REWARDS[id];
+  const item=isStars?null:serverInventoryItems.find(x=>canonicalGiftId(x.gift_slug||x.gift_name)===canonicalGiftId(id));
+  const el=document.createElement('div');el.id='winSheet';
+  el.innerHTML=`<div class="ws"><div class="ws-head"><h3>Ваш подарок</h3><button type="button" data-ws="close" aria-label="Закрыть">✕</button></div><div class="ws-art">${giftArtHTML(id,"case",true)}</div><div class="ws-name">${escHTML(casePrizeName(id))}</div><div class="ws-price">${fmtStars(value(id))} ★</div>${results.length>1?`<p>Ещё ${results.length-1} — в списке выпавших</p>`:''}${item?`<div class="ws-row"><button type="button" class="ws-up" data-ws="up">⇈ Улучшить</button><button type="button" class="ws-main" data-ws="sell">Продать ${fmtStars(item.price)} ★</button></div>`:''}<button type="button" class="ws-main" data-ws="again">↻ Крутить ещё за ${fmtStars(data.cost*caseUI.count)} ★</button></div>`;
+  el.addEventListener('click',async e=>{
+    const button=e.target.closest('[data-ws]'),action=button?.dataset.ws;
+    if(e.target===el||action==='close')return el.remove();
+    if(action==='again'){el.remove();if(caseUI.selectedCase===data.id)openCaseRound();return}
+    if(action==='up'){el.remove();openUpgradeWithStake(canonicalGiftId(id),item.id);return}
+    if(action==='sell'){button.disabled=true;try{const r=await apiPost('/inventory/sell',{itemId:item.id});if(typeof r.bal==='number'){balance=r.bal;updateBalance()}await loadServerInventory();el.remove();showGiftToast('Подарок продан.')}catch(err){button.disabled=false;showGiftToast(err.message||'Не удалось продать.')}}
+  });
+  document.body.appendChild(el);
+}
 function openCasesTab(){if(!caseUI.busy)caseUI.selectedCase=null;showTab("casesScreen",document.getElementById("navCases"));renderCasesPage();window.scrollTo({top:0,behavior:"smooth"})}
 async function openCaseRound(){
   const data=CASES.find(c=>c.id===caseUI.selectedCase);
@@ -1420,8 +1474,7 @@ async function openCaseRound(){
     caseUI.lastResult={caseId:data.id,results,starsWon};
     if(!document.getElementById("casesScreen").classList.contains("hidden"))renderCasesPage();
     if(errorMessage)showGiftToast("Открыто: "+results.length+". "+errorMessage);
-    else if(starsWon)showGiftToast("Звёзды начислены. Подарки добавлены в инвентарь.");
-    else showGiftToast("Подарки добавлены в инвентарь профиля.");
+    else showWinSheet(data,results);
   },duration+650+Math.max(0,results.length-1)*80);
 }
 document.getElementById("casesScreen").addEventListener("click",event=>{
