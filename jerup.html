@@ -700,6 +700,24 @@ nav button.active svg{filter:none}
 .ws-row{display:flex;gap:10px;margin-bottom:10px}.ws-row button{flex:1}
 .ws button.ws-main{background:var(--accent)}.ws button.ws-up{background:#FFD24D;color:#17120A}
 .ws>.ws-main{width:100%}
+.gift-art img:not([data-gift-image^="standard-"]){border-radius:50%;object-fit:cover}
+#winSheet{align-items:center;padding:20px;background:rgba(5,7,10,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ws{position:relative;max-width:340px;padding:28px 18px 18px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(120% 55% at 50% 0,rgba(59,130,246,.22),transparent 70%),var(--card);animation:wsUp .25s ease-out}
+@keyframes wsUp{from{opacity:0;transform:scale(.94)}}
+.ws button.ws-x{position:absolute;top:8px;right:8px;width:44px;min-height:44px;background:transparent;color:var(--muted);display:grid;place-items:center}
+.ws-art{height:148px}.ws-art .gift-art{--gift-size:132px}
+.ws-name{margin-top:10px;font-size:20px}.ws-from{margin-top:2px;font-size:12px;color:var(--muted)}
+.ws-price{display:flex;justify-content:center;align-items:center;gap:6px;margin:12px 0 18px;font-size:26px}
+.ws-star{width:.9em;height:.9em;fill:#FFC83D}
+.ws-row{gap:8px;margin-bottom:8px}
+.ws .ws-row button,.ws button.ws-main{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;min-height:50px;font-size:14px}
+.ws .ws-row button{background:var(--card2);border:1px solid var(--line)}
+.ws button.ws-main{background:var(--accent)}.ws-main b{display:inline-flex;align-items:center;gap:4px;margin-left:4px;padding:3px 9px;border-radius:9px;background:rgba(0,0,0,.2)}
+.promo-toggle{width:100%;margin-top:10px;background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-weight:700;min-height:48px}
+#promoBox{display:none;grid-template-columns:1fr auto;gap:8px;margin-top:10px}#promoBox.open{display:grid}
+#promoInput{min-width:0;min-height:48px;padding:0 12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-size:16px}
+#promoApply{padding:0 14px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:700}
+#promoMsg{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}#promoMsg.ok{color:var(--green)}#promoMsg.bad{color:var(--red)}
 </style>
 </head>
 <body>
@@ -813,6 +831,8 @@ nav button.active svg{filter:none}
       <span class="inventory-toggle-chevron" id="profileInventoryChevron">⌄</span>
     </button>
     <button class="big-btn profile-withdraw-btn" onclick="openWithdraw()">Вывести звёзды</button>
+<button type="button" class="promo-toggle" onclick="document.getElementById('promoBox').classList.toggle('open')">Промокод</button>
+<div id="promoBox"><input id="promoInput" maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="Введите промокод" aria-label="Промокод"><button type="button" id="promoApply" onclick="applyPromo()">Активировать</button><p id="promoMsg" role="status"></p></div>
   </div>
   <div class="panel profile-inventory-panel hidden" id="profileInventoryPanel">
     <div class="profile-inventory-head"><div><h2>Инвентарь</h2><p>Подарки из кейсов и апгрейдера.</p></div></div>
@@ -899,7 +919,7 @@ async function loadLive(){
     const j=await (await fetch(API+'/live')).json(),box=document.getElementById('liveList');
     if(!Array.isArray(j.items)||!j.items.length)return;
     const html=j.items.map(w=>{const tier=w.amount>=5000?'t3':w.amount>=500?'t2':'t1';const art=w.slug?giftArtHTML(w.slug,"case",true):'<svg width="34" height="34"><use href="#bomb"/></svg>';const ava=/^https:\/\//.test(w.photo||'')?`<img src="${escHTML(w.photo)}" alt="">`:escHTML(String(w.name||'?').slice(0,1));return `<div class="live-item ${tier}"><div class="live-art">${art}</div><div class="live-info"><span class="live-user"><i>${ava}</i>${escHTML(w.name)}</span><b>${fmtStars(Number(w.amount)||0)} ★</b></div></div>`}).join('');
-    if(box.dataset.html!==html){box.dataset.html=html;box.innerHTML=html}
+    if(box.dataset.html!==html){box.dataset.html=html;box.innerHTML=html;bindGiftImages(box)}
   }catch(e){}
 }
 loadLive();setInterval(loadLive,5000);
@@ -1123,10 +1143,10 @@ const CASES=[
   {id:"snow",title:"Снег",cost:657,description:"Зимние подарки и несколько более дорогих NFT.",theme:"blue",categories:["nft"],cover:["snowglobe","cookieheart","lovecandle","crystalball"],drops:[caseDrop("snowglobe",2000),caseDrop("jellybunny",1800),caseDrop("candycane",1600),caseDrop("lolpop",1400),caseDrop("cookieheart",1300),caseDrop("evileye",1000),caseDrop("lovecandle",700),caseDrop("crystalball",200)]},
   {id:"santa",title:"Санта",cost:219,description:"Подарки, сладости и коллекционные сюрпризы.",theme:"rose",categories:["standard","nft"],cover:["gift","jellybunny","candycane","toybear"],drops:[caseDrop("gift",1800),caseDrop("bear",1800),caseDrop("rose",1400),caseDrop("cake",1200),caseDrop("snowglobe",1500),caseDrop("jellybunny",1300),caseDrop("candycane",900),caseDrop("toybear",100)]},
   {id:"candy",title:"Леденцы",cost:635,description:"Сладкие NFT-подарки и редкие коллекционные предметы.",theme:"rose",categories:["nft"],cover:["candycane","lolpop","cookieheart","jellybunny"],drops:[caseDrop("candycane",2400),caseDrop("lolpop",2100),caseDrop("cookieheart",1900),caseDrop("jellybunny",1500),caseDrop("snowglobe",1000),caseDrop("evileye",700),caseDrop("lovecandle",300),caseDrop("crystalball",100)]},
-  {id:"tree",title:"Ёлка",cost:1636,description:"Зимняя подборка от небольших подарков до Plush Pepe.",theme:"mint",categories:["nft"],cover:["snowglobe","candycane","toybear","plushpepe"],drops:[caseDrop("snowglobe",2290),caseDrop("candycane",1800),caseDrop("cookieheart",1700),caseDrop("toybear",1400),caseDrop("evileye",1100),caseDrop("lovecandle",900),caseDrop("crystalball",500),caseDrop("signetring",300),caseDrop("plushpepe",10)]},
+  {id:"tree",title:"Ёлка",cost:1248,description:"Зимняя подборка от небольших подарков до редких колец.",theme:"mint",categories:["nft"],cover:["snowglobe","candycane","toybear"],drops:[caseDrop("snowglobe",2290),caseDrop("candycane",1800),caseDrop("cookieheart",1700),caseDrop("toybear",1400),caseDrop("evileye",1100),caseDrop("lovecandle",900),caseDrop("crystalball",500),caseDrop("signetring",300)]},
   {id:"queen",title:"Снежная королева",cost:418,description:"Кейс с зимними коллекционными подарками.",theme:"purple",categories:["nft"],cover:["snowglobe","jellybunny","crystalball","diamondring"],drops:[caseDrop("snowglobe",1500),caseDrop("jellybunny",1400),caseDrop("candycane",1200),caseDrop("lolpop",1100),caseDrop("cookieheart",1000),caseDrop("evileye",900),caseDrop("lovecandle",800),caseDrop("crystalball",800),caseDrop("toybear",600),caseDrop("diamondring",500),caseDrop("sharptongue",200)]},
   {id:"ice",title:"Ледяной импульс",cost:618,description:"Коллекция NFT-подарков с разной стоимостью.",theme:"ice",categories:["nft"],cover:["snowglobe","jellybunny","lolpop","candycane"],drops:[caseDrop("snowglobe",2000),caseDrop("jellybunny",1700),caseDrop("candycane",1500),caseDrop("lolpop",1400),caseDrop("cookieheart",1200),caseDrop("evileye",900),caseDrop("lovecandle",600),caseDrop("crystalball",300),caseDrop("toybear",250),caseDrop("signetring",100),caseDrop("diamondring",40),caseDrop("sharptongue",10)]},
-  {id:"sugar",title:"Сахарная комната",cost:2375,description:"Коллекционные подарки и Plush Pepe в общем пуле.",theme:"rose",categories:["nft"],cover:["evileye","lovecandle","crystalball","plushpepe"],drops:[caseDrop("evileye",2500),caseDrop("lovecandle",2200),caseDrop("crystalball",1800),caseDrop("toybear",1300),caseDrop("signetring",900),caseDrop("diamondring",700),caseDrop("sharptongue",300),caseDrop("vintagecigar",200),caseDrop("plushpepe",100)]},
+  {id:"sugar",title:"Сахарная комната",cost:2170,description:"Коллекционные подарки: кольца, свечи и редкости.",theme:"rose",categories:["nft"],cover:["evileye","lovecandle","crystalball"],drops:[caseDrop("evileye",2500),caseDrop("lovecandle",2200),caseDrop("crystalball",1800),caseDrop("toybear",1300),caseDrop("signetring",900),caseDrop("diamondring",700),caseDrop("sharptongue",300),caseDrop("vintagecigar",200)]},
   {id:"vintage",title:"Винтажный набор",cost:4750,description:"Кольца, часы и другие коллекционные подарки.",theme:"gold",categories:["nft"],cover:["signetring","diamondring","vintagecigar","swisswatch"],drops:[caseDrop("toybear",1600),caseDrop("signetring",1600),caseDrop("diamondring",1600),caseDrop("sharptongue",1200),caseDrop("vintagecigar",1200),caseDrop("swisswatch",1200),caseDrop("perfumebottle",1000),caseDrop("nailbracelet",400),caseDrop("astralshard",100),caseDrop("durovscap",100)]},
   {id:"clock",title:"Механика времени",cost:6650,description:"Кейс с часами, кольцами и коллекционными NFT.",theme:"gold",categories:["nft"],cover:["toybear","diamondring","swisswatch","durovscap"],drops:[caseDrop("toybear",1800),caseDrop("diamondring",1600),caseDrop("signetring",1600),caseDrop("swisswatch",1600),caseDrop("vintagecigar",1100),caseDrop("perfumebottle",1000),caseDrop("nailbracelet",700),caseDrop("astralshard",300),caseDrop("durovscap",300)]},
   {id:"crystal",title:"Кристальный разлом",cost:11400,description:"Крупные NFT-подарки из твоего списка.",theme:"blue",categories:["nft"],cover:["astralshard","magicpotion","heroichelmet","scaredcat"],drops:[caseDrop("nailbracelet",1700),caseDrop("astralshard",1700),caseDrop("magicpotion",1600),caseDrop("heroichelmet",1400),caseDrop("scaredcat",1200),caseDrop("durovscap",1000),caseDrop("perfumebottle",900),caseDrop("plushpepe",500)]},
@@ -1414,7 +1434,9 @@ function showWinSheet(data,results){
   const id=results.slice().sort((a,b)=>value(b)-value(a))[0],isStars=!!CASE_STAR_REWARDS[id];
   const item=isStars?null:serverInventoryItems.find(x=>canonicalGiftId(x.gift_slug||x.gift_name)===canonicalGiftId(id));
   const el=document.createElement('div');el.id='winSheet';
-  el.innerHTML=`<div class="ws"><div class="ws-head"><h3>Ваш подарок</h3><button type="button" data-ws="close" aria-label="Закрыть">✕</button></div><div class="ws-art">${giftArtHTML(id,"case",true)}</div><div class="ws-name">${escHTML(casePrizeName(id))}</div><div class="ws-price">${fmtStars(value(id))} ★</div>${results.length>1?`<p>Ещё ${results.length-1} — в списке выпавших</p>`:''}${item?`<div class="ws-row"><button type="button" class="ws-up" data-ws="up">⇈ Улучшить</button><button type="button" class="ws-main" data-ws="sell">Продать ${fmtStars(item.price)} ★</button></div>`:''}<button type="button" class="ws-main" data-ws="again">↻ Крутить ещё за ${fmtStars(data.cost*caseUI.count)} ★</button></div>`;
+  const ic=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const star='<svg class="ws-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4-5.7-3.2-5.7 3.2 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
+  el.innerHTML=`<div class="ws"><button type="button" class="ws-x" data-ws="close" aria-label="Закрыть">${ic('M6 6l12 12M18 6L6 18')}</button><div class="ws-art">${giftArtHTML(id,"case",true)}</div><div class="ws-name">${escHTML(casePrizeName(id))}</div><div class="ws-from">из кейса «${escHTML(data.title)}»${results.length>1?` · ещё ${results.length-1}`:''}</div><div class="ws-price">${star}${fmtStars(value(id))}</div>${item?`<div class="ws-row"><button type="button" data-ws="sell">${ic('M12 3v12M7 10l5 5 5-5M5 21h14')}<span>Продать за ${fmtStars(item.price)}</span></button><button type="button" data-ws="up">${ic('M12 19V5M6 11l6-6 6 6')}<span>Улучшить</span></button></div>`:''}<button type="button" class="ws-main" data-ws="again">${ic('M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7')}<span>Ещё раз</span><b>${star}${fmtStars(data.cost*caseUI.count)}</b></button></div>`;
   el.addEventListener('click',async e=>{
     const button=e.target.closest('[data-ws]'),action=button?.dataset.ws;
     if(e.target===el||action==='close')return el.remove();
@@ -1422,7 +1444,19 @@ function showWinSheet(data,results){
     if(action==='up'){el.remove();openUpgradeWithStake(canonicalGiftId(id),item.id);return}
     if(action==='sell'){button.disabled=true;try{const r=await apiPost('/inventory/sell',{itemId:item.id});if(typeof r.bal==='number'){balance=r.bal;updateBalance()}await loadServerInventory();el.remove();showGiftToast('Подарок продан.')}catch(err){button.disabled=false;showGiftToast(err.message||'Не удалось продать.')}}
   });
-  document.body.appendChild(el);
+  document.body.appendChild(el);bindGiftImages(el);
+}
+async function applyPromo(){
+  const input=document.getElementById('promoInput'),note=document.getElementById('promoMsg'),button=document.getElementById('promoApply'),code=input.value.trim();
+  if(!code){note.textContent='Введите промокод';return}
+  button.disabled=true;note.className='';
+  try{
+    const r=await apiPost('/promo',{code});
+    if(r.error||!r.ok)throw new Error(r.error||'Не удалось активировать');
+    if(typeof r.bal==='number'){balance=r.bal;updateBalance()}
+    input.value='';note.className='ok';note.textContent=r.message;
+  }catch(e){note.className='bad';note.textContent=e.message||'Не удалось активировать'}
+  button.disabled=false;
 }
 function openCasesTab(){if(!caseUI.busy)caseUI.selectedCase=null;showTab("casesScreen",document.getElementById("navCases"));renderCasesPage();window.scrollTo({top:0,behavior:"smooth"})}
 async function openCaseRound(){
